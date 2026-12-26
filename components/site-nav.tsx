@@ -4,7 +4,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import NavButton from "@/components/nav-button"
 
-const defaultLinks = [
+const navLinks = [
   { href: "/mission", label: "Mission" },
   { href: "/systems", label: "Systems" },
   { href: "/sparehour", label: "Sparehour" },
@@ -13,24 +13,9 @@ const defaultLinks = [
   { href: "https://github.com/autonomica-xyz", label: "Code", external: true },
 ] as const
 
-const homeLinks = [
-  { href: "/#lab", label: "Thesis" },
-  { href: "/#applied", label: "Work" },
-  { href: "/#experiment", label: "Experiment" },
-  { href: "/blog", label: "Blog" },
-] as const
+const contactHref = "mailto:hello@autonomica.xyz"
 
-export default function SiteNav({
-  currentPage,
-  variant = "default",
-}: {
-  currentPage?: string
-  variant?: "default" | "home"
-}) {
-  const navLinks = variant === "home" ? homeLinks : defaultLinks
-  const ctaHref = variant === "home" ? "/#work-with-us" : "/#work-with-us"
-  const ctaLabel = variant === "home" ? "Work with us" : "Enter"
-
+export default function SiteNav({ currentPage }: { currentPage?: string }) {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.04] bg-[#07080a]/88 backdrop-blur-xl">
       <div className="container mx-auto flex max-w-[1180px] items-center justify-between px-5 py-4">
@@ -64,14 +49,14 @@ export default function SiteNav({
             eventName="join_waitlist_click"
             eventCategory="navigation"
             className="h-auto rounded bg-[#c8f542] px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.1em] text-[#0a0c08] hover:brightness-110"
-            href={ctaHref}
+            href={contactHref}
           >
-            {ctaLabel}
+            Contact
             <ArrowRight className="ml-1.5 h-3 w-3" />
           </NavButton>
         </div>
         <a
-          href={ctaHref}
+          href={contactHref}
           className="rounded bg-[#c8f542] px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0c08] md:hidden"
         >
           Contact

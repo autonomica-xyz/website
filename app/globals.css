@@ -82,19 +82,6 @@
   }
 }
 
-/* ── Hero entrance animations ────────────────────────────── */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes breathe {
   0%, 100% {
     opacity: 0.03;
@@ -102,26 +89,6 @@
   50% {
     opacity: 0.07;
   }
-}
-
-.hero-fade-1 {
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-  opacity: 0;
-}
-
-.hero-fade-2 {
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-  opacity: 0;
-}
-
-.hero-fade-3 {
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
-  opacity: 0;
-}
-
-.hero-fade-4 {
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
-  opacity: 0;
 }
 
 .animate-breathe {

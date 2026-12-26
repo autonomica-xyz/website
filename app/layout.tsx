@@ -28,9 +28,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Autonomica — Applied AI lab building companies that run themselves",
+  title: "Autonomica · AI research lab",
   description:
-    "Applied AI lab: custom agent creation and deployment (research, competition, content, website ops) and distributed batch AI. Production systems only — no pilots.",
+    "Autonomica is an AI research lab. What happens when agents become fully autonomous? We don’t know yet, but we plan to find out.",
   generator: "v0.app",
 }
 

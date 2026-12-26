@@ -1,12 +1,13 @@
 # Autonomica
 
-> An applied AI lab building companies that run themselves.
+> An AI research lab. What happens when agents become fully autonomous? We don't know yet, but we plan to find out.
 
-Autonomica ships production agents and systems — custom agent creation and deployment (landscape research, competition monitoring, content, website ops) and distributed batch AI when volume and unit cost are the constraint. The company itself is the long experiment in autonomous operations. Production only; no pilots. Patterns that hold get published.
+Autonomica researches and builds what agents need to work on their own, so one human can do incredible things. The lines of research are running fleets of agents, doing AI work on your own GPUs instead of paid APIs, agents that hire help, AI on spare computers that nobody controls, small models that find security holes, and agents that do the marketing.
 
 ## Pages
 
-- [Home](https://autonomica.xyz/): Thesis, evidence tracks (agents + batch), experiment phases, contact form.
+- [Home](https://autonomica.xyz/): Mission, products (Hench and Sparehour) and lines of research, with links to the code.
+- [Support](https://autonomica.xyz/support): Support the lab with bitcoin over Lightning, or by card on GitHub Sponsors.
 - [Mission](https://autonomica.xyz/mission): Legacy deep dive on pillars and mission framing.
 - [Systems](https://autonomica.xyz/systems): Legacy product/systems detail.
 - [Sparehour](https://autonomica.xyz/sparehour): Open-source, self-hosted queue for batch AI jobs across your own machines and rented GPUs (controller: sparehour, GPL-3.0; worker: sparehour-worker, MIT).
@@ -17,6 +18,7 @@ Autonomica ships production agents and systems — custom agent creation and dep
 Append `.md` to any page URL to get a markdown version:
 
 - [Home](https://autonomica.xyz/.md)
+- [Support](https://autonomica.xyz/support.md)
 - [Mission](https://autonomica.xyz/mission.md)
 - [Systems](https://autonomica.xyz/systems.md)
 - [Sparehour](https://autonomica.xyz/sparehour.md)
@@ -24,22 +26,10 @@ Append `.md` to any page URL to get a markdown version:
 - [Blog](https://autonomica.xyz/blog.md)
 - [Blog posts](https://autonomica.xyz/blog/{slug}.md)
 
-## Evidence tracks
-
-- **Custom agent creation & deployment**: Landscape research, competition monitoring, content creation, website management, and similar operating loops — tools, schedules, quality gates, handoff.
-- **Distributed workload automation**: Transcription, OCR, image pipelines, and other shardable AI under real unit-cost constraints.
-
-## Roadmap
-
-- Phase 01 — Foundation (CURRENT): Stack + agents + batch systems that fund the experiment and prove basic loops.
-- Phase 02 — Automation: Hand recurring functions to agents and systems, highest-leverage first.
-- Phase 03 — Autonomy: Company runs; founder on strategy and edges.
-- Phase 04 — Replication: Publish the playbook and research findings.
-
 ## Contact
 
 - Website: https://autonomica.xyz
-- Contact form: https://autonomica.xyz/#work-with-us
+- Email: hello@autonomica.xyz
 - GitHub: https://github.com/autonomica-xyz
 - [Sparehour (controller)](https://github.com/autonomica-xyz/sparehour)
 - [Sparehour Worker](https://github.com/autonomica-xyz/sparehour-worker)

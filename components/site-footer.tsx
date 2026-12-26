@@ -16,19 +16,19 @@ export default function SiteFooter() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6">
             <Link
-              href="/#lab"
+              href="/#mission"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
             >
-              Thesis
+              Mission
             </Link>
             <Link
-              href="/#applied"
+              href="/#research"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
             >
-              Work
+              Research
             </Link>
             <Link
-              href="/#work-with-us"
+              href="mailto:hello@autonomica.xyz"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
             >
               Contact

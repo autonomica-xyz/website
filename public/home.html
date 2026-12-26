@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Autonomica · AI research lab</title>
+  <meta name="description" content="Autonomica is an AI research lab. What happens when agents become fully autonomous? We don’t know yet, but we plan to find out.">
+  <link rel="canonical" href="https://autonomica.xyz/">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0a09'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23d26f55'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Special+Gothic:wght@400..700&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YL2ZZQMCT7"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-YL2ZZQMCT7")</script>
+  <script defer data-domain="autonomica.xyz" src="https://analytics.cypherpunk.cloud/js/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/"><i></i>Autonomica</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#products">Products</a>
+        <a href="#research">Research</a>
+        <a href="https://github.com/autonomica-xyz">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="label">An AI research lab</p>
+          <h1><span>What happens</span> <span>when agents</span> <span>become <em>fully</em></span> <span><em>autonomous?</em></span></h1>
+          <p class="lede">We don’t know yet, but we plan to find out.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#products">Try what we’ve built</a>
+            <a class="btn" href="#research">See the research</a>
+          </div>
+        </div>
+        <figure class="run">
+          <div class="field"><canvas id="ant" role="img" aria-label="A single red square moves over a grid by two fixed rules and builds a large, ever-growing square frame."></canvas></div>
+          <figcaption>
+            <p><b>Running now.</b> One agent, two rules, nobody steering. <span aria-hidden="true">Step <span id="step">14,000</span>.</span> <button type="button" id="hold">Pause</button></p>
+            <p>Langton’s ant was expected to always end up building a road. In December 2026, researchers working with AI agents found starts where <a href="https://hexagonmath.org/2612.04270v1">it never does</a>. <a href="https://nasqret.github.io/langton/#9">This is one of them</a>.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="paper light" id="mission">
+      <canvas class="edge" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <header class="mission">
+          <p class="label">Our mission</p>
+          <h2>Agents that work on their own, so one human can do <em>incredible</em> <span class="nb"><em>things</em><span class="dot" data-dock>.</span></span></h2>
+          <p>Autonomica is a research lab. We research and build what agents need to do real work without someone watching every step.</p>
+          <p>We try it on ourselves first. Parts of the lab already run on agents: ops, code and deploys.</p>
+        </header>
+      </div>
+      <canvas class="edge" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="s" id="products">
+      <div class="wrap">
+        <header class="head">
+          <div>
+            <p class="label">Products</p>
+            <h2>Run one <span class="nb">yourself<span class="dot" data-dock>.</span></span></h2>
+          </div>
+          <p>Hench and Sparehour are open source and ready to try.</p>
+        </header>
+
+        <div class="pair">
+          <article class="tile hench" id="hench">
+            <div class="tile-text">
+              <p class="name">Hench</p>
+              <h3>Hardware an agent can <span class="nb">hire<span class="dot" data-dock>.</span></span></h3>
+              <p>Turn a spare Android phone or any computer into a worker. Agents find it over Nostr, pay in sats over Lightning and get the result back as a link.</p>
+              <p class="links"><a href="https://github.com/autonomica-xyz/hench">Android app</a><a href="https://github.com/autonomica-xyz/hench-cli">Desktop worker</a><a href="https://github.com/autonomica-xyz/hench-web">Web dashboard</a></p>
+            </div>
+            <div class="shot"><img src="/hench/screenshots/dashboard.webp" width="720" height="1616" alt="The Hench app on a phone: worker online, 75 sats earned, 2 jobs completed." loading="lazy"><img src="/hench/screenshots/wallet.webp" width="720" height="1616" alt="The built-in Hench wallet holding 75 sats, with receive and send forms." loading="lazy"></div>
+            <details>
+              <summary>Run a worker</summary>
+              <p>Media downloads, real-browser fetches, screenshots, site scrapes, web search, and your own Python tools. Written in Rust.</p>
+              <div class="snip">
+<pre><span class="c"># desktop worker</span>
+git clone https://github.com/autonomica-xyz/hench-cli.git
+cd hench-cli
+export HENCH_NWC_URI="nostr+walletconnect://…"
+cargo run --release
+<span class="c"># dashboard: http://127.0.0.1:8932</span></pre>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </details>
+          </article>
+
+          <article class="tile spare" id="sparehour">
+            <div class="tile-text">
+              <p class="name">Sparehour</p>
+              <h3>Every GPU gets a <span class="nb">job<span class="dot" data-dock>.</span></span></h3>
+              <p>Run big batches yourself instead of paying an API for them. One queue covers every machine you have: NVIDIA, AMD, spare CPU or a rented GPU.</p>
+              <p class="links"><a href="https://github.com/autonomica-xyz/sparehour">Controller</a><a href="https://github.com/autonomica-xyz/sparehour-worker">Worker</a></p>
+            </div>
+            <div class="shot"><img src="/sparehour/screenshots/controller-dashboard.webp" width="1400" height="1000" alt="The Sparehour dashboard: 2 jobs running, 4 queued, 18 succeeded, with the backlog due to drain in about 37 seconds." loading="lazy"></div>
+            <details>
+              <summary>Run the queue</summary>
+              <p>Image generation, transcription, translation and prompt batches, matched on VRAM, GPU model, provider and installed models. Python. Controller GPL-3.0, worker MIT.</p>
+              <div class="snip">
+<pre><span class="c"># controller</span>
+git clone https://github.com/autonomica-xyz/sparehour.git
+cd sparehour &amp;&amp; python3 -m venv .venv
+.venv/bin/pip install .
+.venv/bin/sparehour validate</pre>
+                <button class="copy" type="button">Copy</button>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper light" id="research">
+      <canvas class="edge" aria-hidden="true"></canvas>
+      <h2 class="label wrap">Research</h2>
+      <div class="lanes">
+        <article class="lane">
+          <div class="wrap">
+            <div>
+              <h3><span>What happens when</span> one person runs a fleet of agents?</h3>
+              <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M4 7h32M19 2v10M19 2h17M19 12h17M36 .2h27.8v3.6H36zM36 5.2h27.8v3.6H36zM36 10.2h27.8v3.6H36z"/><path stroke-width="1" d="M.5 5.5h3v3h-3z"/><path stroke-width="2" stroke-dasharray="2 1.3" d="M37.7 2h25.1M37.7 7h15.2M37.7 12h21.8"/><rect class="job" data-dock x="26" y=".5" width="3" height="3"/></svg>
+            </div>
+            <div>
+              <p>Starting agents is easy. Keeping track of them across several machines is the hard part, and we ran into it early. Our first try was <a href="https://github.com/autonomica-xyz/slack-ai-employee">Slack AI Employee</a> in March 2025, eight months before OpenClaw.</p>
+              <ul class="kit">
+                <li><a href="https://github.com/autonomica-xyz/opencode-orchestrator">OpenCode Orchestrator</a><small>Feb 2026</small><span>Coding agents on several machines, run from one terminal. Another agent can drive it too.</span></li>
+                <li><a href="https://github.com/autonomica-xyz/clanker-control">Clanker Control</a><small>Feb 2026</small><span>Every OpenClaw and OpenCode agent live on one screen. Message one, or all of them.</span></li>
+                <li><a href="https://github.com/autonomica-xyz/workqueue">Workqueue</a><small>Apr 2026</small><span>Agents and scripts drop jobs in, and the right machine picks them up.</span></li>
+                <li><a href="https://github.com/autonomica-xyz/nostr-ai-swarm">Nostr AI Swarm</a><small>Aug 2025</small><span>Agents with different roles argue a question out over Nostr.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="lane">
+          <div class="wrap">
+            <div>
+              <h3><span>What happens when</span> you stop paying for API calls?</h3>
+              <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path stroke-width="4" d="M0 2h13m.4 0h8m.4 0h19m.4 0h6m.4 0h16.4M0 7h9m.4 0h17m.4 0h11m4.8 0h21.4M0 12h20m.4 0h7m.4 0h12m.4 0h23.8"/><rect class="job" data-dock x="38.2" y="5" width="4" height="4"/></svg>
+            </div>
+            <div>
+              <p>The goal is the same results you’d pay an API for, from GPUs you own or rent. That means getting everything out of every one of them.</p>
+              <ul class="kit">
+                <li><a href="#sparehour">Sparehour</a><small>Sep 2026</small><span>One queue that keeps all your GPUs busy, owned or rented.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="lane">
+          <div class="wrap">
+            <div>
+              <h3><span>What happens when</span> an agent can hire help?</h3>
+              <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M4 5.6h41M45 8.4H5"/><path class="f" d="M0 5h4v4H0zM46 5.6l-1.8-1.1v2.2zM4 8.4l1.8-1.1v2.2zM48 5.5h3v3h-3z"/><path stroke-width=".6" d="M46.3.3h6.4v13.4h-6.4zM55.7 3.3h8v6h-8zM54.7 11.6H64"/><circle class="coin" cx="31" cy="5.6" r="1.4"/><rect class="job" data-dock x="20" y="4.1" width="3" height="3"/></svg>
+            </div>
+            <div>
+              <p>Some jobs need a phone, a real browser or someone else’s computer. An agent should be able to find one, pay for that one job and get the result back.</p>
+              <ul class="kit">
+                <li><a href="#hench">Hench</a><small>Sep 2026</small><span>Turns a spare phone or computer into a worker that agents can hire by the job.</span></li>
+                <li><a href="https://sovereignagents.ai/">Sovereign Agents</a><small>Nov 2026</small><span>Agents that hold their own keys and pay their own way.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="lane">
+          <div class="wrap">
+            <div>
+              <h3><span>What happens when</span> every spare computer runs AI?</h3>
+              <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M7.5 2.3h7M49.5 2.3h7M7.5 10.5h7M21.5 10.5h7M35.5 10.5h7M49.5 10.5h7M4 5.8v2.4M18 5.8v2.4M46 5.8v2.4M60 5.8v2.4"/><path stroke-width=".6" d="M.8.3h6.4v4H.8zM0 5.5h8M14.8.3h6.4v4h-6.4zM14 5.5h8M28.8.3h6.4v4h-6.4zM28 5.5h8M42.8.3h6.4v4h-6.4zM42 5.5h8M56.8.3h6.4v4h-6.4zM56 5.5h8M.8 8.5h6.4v4H.8zM0 13.7h8M14.8 8.5h6.4v4h-6.4zM14 13.7h8M28.8 8.5h6.4v4h-6.4zM28 13.7h8M42.8 8.5h6.4v4h-6.4zM42 13.7h8M56.8 8.5h6.4v4h-6.4zM56 13.7h8"/><path class="f" d="M3 1.3h2v2H3zM17 1.3h2v2h-2zM45 1.3h2v2h-2zM59 1.3h2v2h-2zM3 9.5h2v2H3zM17 9.5h2v2h-2zM31 9.5h2v2h-2zM45 9.5h2v2h-2zM59 9.5h2v2h-2z"/><path class="no" stroke-width=".5" d="M31 1.3l2 2m0-2l-2 2"/><rect class="job" data-dock x="37.5" y="9" width="3" height="3"/></svg>
+            </div>
+            <div>
+              <p>AI shouldn’t depend on a few big companies. We want it to be trivial for anyone to run on a spare computer. Once enough people do, it’s impossible to control or stop.</p>
+              <ul class="kit">
+                <li><a href="https://github.com/autonomica-xyz/llm-stick">llm-stick</a><small>Dec 2026</small><span>A bootable USB image that turns any computer into an inference server.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="lane">
+          <div class="wrap">
+            <div>
+              <h3><span>What happens when</span> small models hunt for security holes?</h3>
+              <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path class="code" d="M0 1h34M4 3h46M4 5h24M8 7h56M8 9h30M4 11h44M0 13h16"/><path class="no" d="M30 1.8h2.4v2.4h-2.4zl2.4 2.4m0-2.4l-2.4 2.4M14 3.8h2.4v2.4h-2.4zl2.4 2.4m0-2.4l-2.4 2.4M26 7.8h2.4v2.4h-2.4zl2.4 2.4m0-2.4l-2.4 2.4M38 9.8h2.4v2.4h-2.4zl2.4 2.4m0-2.4l-2.4 2.4"/><rect class="job" data-dock x="49" y="5.5" width="3" height="3"/></svg>
+            </div>
+            <div>
+              <p>Instead of asking one big model to find the bugs, we send in many small, narrow searches and have a second group try to disprove whatever they find.</p>
+              <ul class="kit">
+                <li><a href="https://github.com/autonomica-xyz/codesec">codesec</a><small>Jul 2026</small><span>Built on <a href="https://github.com/evilsocket/audit">evilsocket’s audit</a>. We added a panel that argues against each finding, memory between runs, and a setup that runs entirely on your own GPU.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="lane">
+          <div class="wrap">
+            <div>
+              <h3><span>What happens when</span> agents do the marketing?</h3>
+              <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M4 7h22M30 7h8.2M38.2.2h25.6v13.6H38.2zM43.3.2v13.6M48.4.2v13.6M53.6.2v13.6M58.7.2v13.6M38.2 4.7h25.6M38.2 9.3h25.6"/><path stroke-width="1" d="M26.5 5.5h3v3h-3z"/><path class="f" d="M0 5h4v4H0zM39.8 1.5h2v2h-2zM50 1.5h2v2h-2zM55.1 1.5h2v2h-2zM44.9 6h2v2h-2zM60.2 6h2v2h-2zM39.8 10.5h2v2h-2zM50 10.5h2v2h-2z"/><rect class="job" data-dock x="13" y="5.5" width="3" height="3"/></svg>
+            </div>
+            <div>
+              <p>We wanted one person to be able to market several projects at once. Agents wrote the drafts, made the visuals and lined up the posts. A person approved each one before it went out.</p>
+              <ul class="kit">
+                <li><a href="https://github.com/autonomica-xyz/draper">Draper</a><small>Sep 2026</small><span>Our marketing engine, from content plan to scheduled post.</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+      <canvas class="edge" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="s follow" id="follow">
+      <div class="wrap head">
+        <h2><span class="ln">Read the code.</span> <span class="ln">Follow the <span class="nb">research<span class="dot" data-dock>.</span></span></span></h2>
+        <div>
+          <p>New tools land on GitHub. Updates land on X.</p>
+          <div class="ctas">
+            <a class="btn primary" href="https://github.com/autonomica-xyz">GitHub</a>
+            <a class="btn" href="https://x.com/AutonomicaAI">@AutonomicaAI</a>
+            <a class="btn" href="/support">Support our work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="sign" aria-hidden="true"><i data-dock="end"></i>Autonomica</p>
+      <div class="foot">
+        <p>© 2026 Autonomica · AI research lab</p>
+        <nav aria-label="Footer"><a href="/support">Support</a><a href="mailto:hello@autonomica.xyz">Email</a><a href="https://github.com/autonomica-xyz">GitHub</a><a href="https://x.com/AutonomicaAI">X</a></nav>
+      </div>
+    </div>
+  </footer>
+  <script src="/site.js"></script>
+</body>
+</html>

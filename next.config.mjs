@@ -21,6 +21,13 @@ const nextConfig = {
       },
     ]
   },
+  // The home and support pages are plain HTML files in public/, not app routes.
+  async rewrites() {
+    return [
+      { source: "/", destination: "/home.html" },
+      { source: "/support", destination: "/support.html" },
+    ]
+  },
   images: {
     unoptimized: true,
   },

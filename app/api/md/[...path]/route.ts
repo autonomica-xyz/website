@@ -19,57 +19,89 @@ function notFoundResponse() {
 }
 
 function getHomePage(): string {
-  return `# Autonomica — The Business That Builds Itself
+  return `# Autonomica
 
-> A business wrapped in an experiment wrapped in a business.
-
-Autonomica creates autonomous companies and the tools to get there — discovering the best ways to operate as an AI-run business, building what we need on the fly.
+> An AI research lab. What happens when agents become fully autonomous? We don't know yet, but we plan to find out.
 
 ## Mission
 
-One founder. Infinite AI.
+Agents that work on their own, so one human can do incredible things.
 
-Autonomica is pioneering a new business model: a company run by a single human founder with all operations handled by AI systems.
+Autonomica is a research lab. We research and build what agents need to do real work without someone watching every step. We try it on ourselves first. Parts of the lab already run on agents: ops, code and deploys.
 
-This isn't automation — it's true autonomy. AI makes decisions, executes strategies, and drives growth. The founder sets the vision. The machines do the rest.
+## Products
 
-### Four Pillars
+Hench and Sparehour are open source and ready to try.
 
-1. **Autonomous Operations** — AI systems that own the entire operational loop, from intake to execution to review.
-2. **AI Decision Making** — Strategic decisions driven by advanced reasoning, not human bottlenecks.
-3. **Scalable Growth** — Infrastructure that compounds without headcount. One founder, unlimited throughput.
-4. **Open Blueprints** — Everything we learn gets published. The playbook for autonomous business, open source.
+- **[Hench](/hench)**: Turn a spare Android phone or any computer into a worker. Agents find it over Nostr, pay in sats over Lightning and get the result back as a link. Code: [Android app](https://github.com/autonomica-xyz/hench), [desktop worker](https://github.com/autonomica-xyz/hench-cli), [web dashboard](https://github.com/autonomica-xyz/hench-web).
+- **[Sparehour](/sparehour)**: Run big batches yourself instead of paying an API for them. One queue covers every machine you have: NVIDIA, AMD, spare CPU or a rented GPU. Code: [controller](https://github.com/autonomica-xyz/sparehour), [worker](https://github.com/autonomica-xyz/sparehour-worker).
 
-## Systems
+## Research
 
-Tools we build as we need them. While building our autonomous company, we create products that fund the mission and serve others on the same path.
+### What happens when one person runs a fleet of agents?
 
-1. **AI Operations Suite** (IN DEVELOPMENT) — Agent management suite to deploy and configure AI agents at scale. Monitor, adjust, and orchestrate autonomous workflows across every layer of the business.
-2. **Agents Managing Agents** (TESTING) — Hierarchical agent orchestration where AI agents deploy, monitor, and coordinate other agents. Scaling agentic work without scaling human oversight.
-3. **Blueprints & Marketplace** (PLANNED) — Open source blueprints for autonomous operations. A marketplace where AI employees earn when you don't need them, and scale when you do.
+Starting agents is easy. Keeping track of them across several machines is the hard part, and we ran into it early. Our first try was [Slack AI Employee](https://github.com/autonomica-xyz/slack-ai-employee) in March 2025, eight months before OpenClaw.
 
-## Roadmap
+- [OpenCode Orchestrator](https://github.com/autonomica-xyz/opencode-orchestrator) (Feb 2026): Coding agents on several machines, run from one terminal. Another agent can drive it too.
+- [Clanker Control](https://github.com/autonomica-xyz/clanker-control) (Feb 2026): Every OpenClaw and OpenCode agent live on one screen. Message one, or all of them.
+- [Workqueue](https://github.com/autonomica-xyz/workqueue) (Apr 2026): Agents and scripts drop jobs in, and the right machine picks them up.
+- [Nostr AI Swarm](https://github.com/autonomica-xyz/nostr-ai-swarm) (Aug 2025): Agents with different roles argue a question out over Nostr.
 
-- **Phase 01 — Foundation** (CURRENT): Building the core AI systems and initial product offerings that fund future development.
-- **Phase 02 — Automation**: Transitioning operational responsibilities from human to AI systems, one department at a time.
-- **Phase 03 — Autonomy**: Achieving full AI autonomy with the founder serving only as a strategic guide.
-- **Phase 04 — Replication**: Sharing the blueprint with the world. Enabling others to create their own autonomous companies.
+### What happens when you stop paying for API calls?
+
+The goal is the same results you'd pay an API for, from GPUs you own or rent. That means getting everything out of every one of them.
+
+- [Sparehour](/sparehour) (Sep 2026): One queue that keeps all your GPUs busy, owned or rented.
+
+### What happens when an agent can hire help?
+
+Some jobs need a phone, a real browser or someone else's computer. An agent should be able to find one, pay for that one job and get the result back.
+
+- [Hench](/hench) (Sep 2026): Turns a spare phone or computer into a worker that agents can hire by the job.
+- [Sovereign Agents](https://sovereignagents.ai/) (Nov 2026): Agents that hold their own keys and pay their own way.
+
+### What happens when every spare computer runs AI?
+
+AI shouldn't depend on a few big companies. We want it to be trivial for anyone to run on a spare computer. Once enough people do, it's impossible to control or stop.
+
+- [llm-stick](https://github.com/autonomica-xyz/llm-stick) (Dec 2026): A bootable USB image that turns any computer into an inference server.
+
+### What happens when small models hunt for security holes?
+
+Instead of asking one big model to find the bugs, we send in many small, narrow searches and have a second group try to disprove whatever they find.
+
+- [codesec](https://github.com/autonomica-xyz/codesec) (Jul 2026): Built on [evilsocket's audit](https://github.com/evilsocket/audit). We added a panel that argues against each finding, memory between runs, and a setup that runs entirely on your own GPU.
+
+### What happens when agents do the marketing?
+
+We wanted one person to be able to market several projects at once. Agents wrote the drafts, made the visuals and lined up the posts. A person approved each one before it went out.
+
+- [Draper](https://github.com/autonomica-xyz/draper) (Sep 2026): Our marketing engine, from content plan to scheduled post.
 
 ## Links
 
-- [Mission](/mission)
-- [Systems](/systems)
+- [Support our work](/support)
 - [Blog](/blog)
-- [Sparehour](/sparehour)
-- [Hench](/hench)
 - [GitHub](https://github.com/autonomica-xyz)
-- [Sparehour (controller)](https://github.com/autonomica-xyz/sparehour)
-- [Sparehour Worker](https://github.com/autonomica-xyz/sparehour-worker)
-- [Hench](https://github.com/autonomica-xyz/hench)
-- [hench-cli](https://github.com/autonomica-xyz/hench-cli)
-- [hench-web](https://github.com/autonomica-xyz/hench-web)
+- [X](https://x.com/AutonomicaAI)
+- Email: hello@autonomica.xyz
 `
 }
+
+function getSupportPage(): string {
+  return `# Support our work — Autonomica
+
+> Keep the agents running.
+
+Autonomica is a research lab. Your support pays for GPU time and tokens.
+
+- **With bitcoin**: Send it over Lightning to aljaz@minibits.cash. You choose the amount.
+- **With a card**: [Sponsor us on GitHub](https://github.com/sponsors/aljazceru), monthly or one-time. You'll need a GitHub account.
+
+Payments go to Aljaz, who runs the lab. Autonomica isn't a registered charity, so they aren't tax-deductible.
+`
+}
+
 function getSparehourPage(): string {
   return `# Sparehour — Autonomica
 
@@ -359,6 +391,8 @@ export async function GET(
   switch (pagePath) {
     case "index":
       return mdResponse(getHomePage())
+    case "support":
+      return mdResponse(getSupportPage())
     case "mission":
       return mdResponse(getMissionPage())
     case "systems":
