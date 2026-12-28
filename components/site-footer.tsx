@@ -15,18 +15,19 @@ export default function SiteFooter() {
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link
+            {/* plain links: the home page is a static file, so next/link would prefetch a 404 */}
+            <a
               href="/#mission"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
             >
               Mission
-            </Link>
-            <Link
+            </a>
+            <a
               href="/#research"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
             >
               Research
-            </Link>
+            </a>
             <Link
               href="mailto:hello@autonomica.xyz"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"

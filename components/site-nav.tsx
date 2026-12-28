@@ -19,7 +19,8 @@ export default function SiteNav({ currentPage }: { currentPage?: string }) {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.04] bg-[#07080a]/88 backdrop-blur-xl">
       <div className="container mx-auto flex max-w-[1180px] items-center justify-between px-5 py-4">
-        <Link href="/" className="flex items-center gap-3">
+        {/* plain link: the home page is a static file, so next/link would prefetch a 404 */}
+        <a href="/" className="flex items-center gap-3">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c8f542] opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#c8f542]" />
@@ -27,7 +28,7 @@ export default function SiteNav({ currentPage }: { currentPage?: string }) {
           <span className="font-mono text-sm font-medium uppercase tracking-[0.15em]">
             Autonomica
           </span>
-        </Link>
+        </a>
         <div className="hidden items-center gap-8 md:flex">
           {navLinks.map(({ href, label, ...rest }) => (
             <Link
