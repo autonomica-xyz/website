@@ -12,12 +12,21 @@ export const metadata: Metadata = {
   title: "Sparehour - Autonomica",
   description:
     "An open-source, self-hosted queue for batch AI jobs across your own machines and rented GPUs. Run transcription, translation, image generation, and prompt batches with compatible workers.",
+  alternates: { canonical: "/sparehour" },
   openGraph: {
     title: "Sparehour - Autonomica",
     description:
       "An open-source, self-hosted queue for batch AI jobs across your own machines and rented GPUs. Run transcription, translation, image generation, and prompt batches with compatible workers.",
     url: "https://autonomica.xyz/sparehour",
     siteName: "Autonomica",
+    images: [
+      {
+        url: "https://autonomica.xyz/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sparehour - Autonomica",
+      },
+    ],
   },
 }
 

@@ -10,12 +10,21 @@ export const metadata: Metadata = {
   title: "Mission - Autonomica",
   description:
     "One founder, infinite AI. At most companies, AI helps humans do the work. At Autonomica, AI does the work.",
+  alternates: { canonical: "/mission" },
   openGraph: {
     title: "Mission - Autonomica",
     description:
       "One founder, infinite AI. At most companies, AI helps humans do the work. At Autonomica, AI does the work.",
     url: "https://autonomica.xyz/mission",
     siteName: "Autonomica",
+    images: [
+      {
+        url: "https://autonomica.xyz/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mission - Autonomica",
+      },
+    ],
   },
 }
 

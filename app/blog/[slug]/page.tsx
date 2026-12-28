@@ -81,6 +81,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} - Autonomica Blog`,
     description: post.description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: `${post.title} - Autonomica Blog`,
       description: post.description,
@@ -122,8 +123,24 @@ export default async function BlogPostPage({
     notFound()
   }
 
+  const postJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    author: { "@type": "Organization", name: post.author || "Autonomica" },
+    publisher: { "@id": "https://autonomica.xyz/#organization" },
+    mainEntityOfPage: `https://autonomica.xyz/blog/${post.slug}`,
+    image: post.image || "https://autonomica.xyz/og-image.jpg",
+  }
+
   return (
     <div className="min-h-screen bg-[#050505] text-[#f0ece4] relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd) }}
+      />
       {/* Dot grid */}
       <div
         className="pointer-events-none fixed inset-0 z-0"

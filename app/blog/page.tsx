@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Autonomica Blog - Insights on AI-Driven Business",
   description:
     "Explore the latest insights, research, and updates on AI-driven business operations and autonomous companies.",
+  alternates: { canonical: "/blog" },
   openGraph: {
     title: "Autonomica Blog - Insights on AI-Driven Business",
     description:

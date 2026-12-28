@@ -10,12 +10,21 @@ export const metadata: Metadata = {
   title: "Systems - Autonomica",
   description:
     "The tools we build as we need them. AI operations suite, knowledgeable agents, and open source blueprints for autonomous business.",
+  alternates: { canonical: "/systems" },
   openGraph: {
     title: "Systems - Autonomica",
     description:
       "The tools we build as we need them. AI operations suite, knowledgeable agents, and open source blueprints for autonomous business.",
     url: "https://autonomica.xyz/systems",
     siteName: "Autonomica",
+    images: [
+      {
+        url: "https://autonomica.xyz/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Systems - Autonomica",
+      },
+    ],
   },
 }
 
