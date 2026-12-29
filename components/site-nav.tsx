@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react"
 import NavButton from "@/components/nav-button"
 
 const navLinks = [
+  { href: "/services", label: "Services" },
   { href: "/mission", label: "Mission" },
   { href: "/systems", label: "Systems" },
   { href: "/sparehour", label: "Sparehour" },

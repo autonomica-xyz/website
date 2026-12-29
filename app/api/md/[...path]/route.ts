@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import { getServiceMarkdown, getServicesIndexMarkdown } from "@/lib/services-data"
 
 function mdResponse(content: string) {
   return new NextResponse(content, {
@@ -403,6 +404,14 @@ export async function GET(
       return mdResponse(getSparehourPage())
     case "hench":
       return mdResponse(getHenchPage())
+    case "services":
+      return mdResponse(getServicesIndexMarkdown())
+    case "services/sovereign-ai":
+      return mdResponse(getServiceMarkdown("sovereign-ai"))
+    case "services/ai-agents":
+      return mdResponse(getServiceMarkdown("ai-agents"))
+    case "services/applied-ai-engineering":
+      return mdResponse(getServiceMarkdown("applied-ai-engineering"))
     default: {
       // Handle blog posts: blog/{slug}
       if (segments[0] === "blog" && segments.length === 2) {

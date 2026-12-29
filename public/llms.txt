@@ -7,6 +7,10 @@ Autonomica researches and builds what agents need to work on their own, so one h
 ## Pages
 
 - [Home](https://autonomica.xyz/): Mission, products (Hench and Sparehour) and lines of research, with links to the code.
+- [Enterprise AI Services](https://autonomica.xyz/services): Sovereign AI deployments, production AI agent systems, and applied AI engineering for Swiss, UAE/GCC, and global enterprises.
+- [Sovereign & Confidential AI](https://autonomica.xyz/services/sovereign-ai): Hardware-attested TEE inference (Intel TDX / AMD SEV-SNP + NVIDIA H100/H200), dedicated Swiss & UAE/GCC GPU clusters, and air-gapped on-premises deployments.
+- [Production AI Agent Systems](https://autonomica.xyz/services/ai-agents): Guardrailed autonomous agent pipelines for engineering, ops, research, and revenue workflows with durable queues and immutable audit trails.
+- [Applied AI Engineering](https://autonomica.xyz/services/applied-ai-engineering): Custom LLM pipelines, verifiable retrieval systems, tiered model routing, and hardware-constrained local AI from prototype to production.
 - [Support](https://autonomica.xyz/support): Support the lab with bitcoin over Lightning, or by card on GitHub Sponsors.
 - [Mission](https://autonomica.xyz/mission): Legacy deep dive on pillars and mission framing.
 - [Systems](https://autonomica.xyz/systems): Legacy product/systems detail.
@@ -18,6 +22,10 @@ Autonomica researches and builds what agents need to work on their own, so one h
 Append `.md` to any page URL to get a markdown version:
 
 - [Home](https://autonomica.xyz/.md)
+- [Services](https://autonomica.xyz/services.md)
+- [Sovereign & Confidential AI](https://autonomica.xyz/services/sovereign-ai.md)
+- [Production AI Agent Systems](https://autonomica.xyz/services/ai-agents.md)
+- [Applied AI Engineering](https://autonomica.xyz/services/applied-ai-engineering.md)
 - [Support](https://autonomica.xyz/support.md)
 - [Mission](https://autonomica.xyz/mission.md)
 - [Systems](https://autonomica.xyz/systems.md)

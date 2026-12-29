@@ -35,6 +35,30 @@ export default function SiteFooter() {
               Contact
             </Link>
             <Link
+              href="/services"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
+            >
+              Services
+            </Link>
+            <Link
+              href="/services/sovereign-ai"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
+            >
+              Sovereign AI
+            </Link>
+            <Link
+              href="/services/ai-agents"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
+            >
+              AI Agents
+            </Link>
+            <Link
+              href="/services/applied-ai-engineering"
+              className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
+            >
+              Applied AI
+            </Link>
+            <Link
               href="/blog"
               className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[#b4bac4] transition-colors hover:text-[#ece8df]"
             >
