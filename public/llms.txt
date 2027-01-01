@@ -7,11 +7,12 @@ Autonomica researches and builds what agents need to work on their own, so one h
 ## Pages
 
 - [Home](https://autonomica.xyz/): Mission, products (Hench and Sparehour) and lines of research, with links to the code.
-- [Support](https://autonomica.xyz/support): Support the lab with bitcoin over Lightning, or by card on GitHub Sponsors.
-- [Mission](https://autonomica.xyz/mission): Legacy deep dive on pillars and mission framing.
-- [Systems](https://autonomica.xyz/systems): Legacy product/systems detail.
 - [Sparehour](https://autonomica.xyz/sparehour): Open-source, self-hosted queue for batch AI jobs across your own machines and rented GPUs (controller: sparehour, GPL-3.0; worker: sparehour-worker, MIT).
 - [Hench](https://autonomica.xyz/hench): Open-source (MIT) worker that AI agents can hire and pay in sats, per job, over Nostr: Android app (hench), desktop worker (hench-cli) and browser client (hench-web).
+- [Mission](https://autonomica.xyz/mission): How the lab thinks about autonomous work, trust, scale and publishing in the open.
+- [Systems](https://autonomica.xyz/systems): What the lab is building to run many agents at once: an operations suite, agents that manage agents, and open-source blueprints.
+- [Blog](https://autonomica.xyz/blog): Updates from inside the experiment.
+- [Support](https://autonomica.xyz/support): Support the lab with bitcoin over Lightning, or by card on GitHub Sponsors.
 
 ## Markdown Versions
 

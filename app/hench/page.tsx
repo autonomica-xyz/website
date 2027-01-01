@@ -1,550 +1,149 @@
-import Link from "next/link"
-import type { Metadata } from "next"
+import type { Viewport } from "next"
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
-import SiteNav from "@/components/site-nav"
-import SiteFooter from "@/components/site-footer"
-import { SectionLabel } from "@/components/section-label"
-import { Reveal } from "@/components/reveal"
-import NavButton from "@/components/nav-button"
+import SitePage from "@/components/site-page"
+import { pageMeta } from "@/lib/page-meta"
 
-export const metadata: Metadata = {
-  title: "Hench - Autonomica",
-  description:
-    "Hench turns a spare Android phone into a worker that AI agents can hire and pay in sats, per job, over Nostr.",
-  alternates: { canonical: "/hench" },
-  openGraph: {
-    title: "Hench - Autonomica",
-    description:
-      "Hench turns a spare Android phone into a worker that AI agents can hire and pay in sats, per job, over Nostr.",
-    url: "https://autonomica.xyz/hench",
-    siteName: "Autonomica",
-    images: [
-      {
-        url: "https://autonomica.xyz/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Hench - Autonomica",
-      },
-    ],
-  },
-}
+export const metadata = pageMeta(
+  "/hench",
+  "Hench · Autonomica",
+  "Hench turns a spare Android phone, or any computer, into a worker that AI agents can hire and pay in sats, per job, over Nostr."
+)
+export const viewport: Viewport = { themeColor: "#0b0a09" }
 
 const REPO_APP = "https://github.com/autonomica-xyz/hench"
 const REPO_CLI = "https://github.com/autonomica-xyz/hench-cli"
 const REPO_WEB = "https://github.com/autonomica-xyz/hench-web"
 
-
-const screenshots = [
-  {
-    src: "/hench/screenshots/dashboard.png",
-    label: "app · dashboard",
-    alt: "Hench dashboard with the worker on, sats earned and jobs executed",
-  },
-  {
-    src: "/hench/screenshots/wallet.png",
-    label: "app · wallet",
-    alt: "Hench built-in Lightning wallet with receive and send",
-  },
-]
-
-const flow = [
-  {
-    n: "01",
-    title: "Turn the worker on",
-    desc: "One button on the phone, or one switch in the desktop dashboard. Hench announces itself on Nostr relays and starts listening for jobs.",
-  },
-  {
-    n: "02",
-    title: "A client asks for a job",
-    desc: "Usually an AI agent. Hench checks the request and quotes a price in sats.",
-  },
-  {
-    n: "03",
-    title: "They pay, the phone works",
-    desc: "Hench creates a Lightning invoice. After it settles, Hench runs the job, uploads the result to a Blossom server and sends back the link.",
-  },
-]
-
-const payments = [
-  {
-    label: "Pay, then work",
-    desc: "A job runs only after its Lightning invoice settles.",
-  },
-  {
-    label: "No double charging",
-    desc: "The payment record is saved before the invoice is created. If it can't be saved, no invoice is issued. Repeating a finished call returns the saved result without a new charge.",
-  },
-  {
-    label: "Checked before invoicing",
-    desc: "Download links that resolve to the phone itself or to private network addresses are refused before any invoice is created.",
-  },
-  {
-    label: "Your wallet",
-    desc: "On the phone, earnings settle to a built-in Breez Spark wallet (back up its 12 recovery words) or your own wallet over NWC. On a desktop, they settle to whatever wallet your NWC link points at.",
-  },
-]
-
-const limits = [
-  "Not on an app store yet. There is no published APK; build from source.",
-  "Building the phone app needs JDK 17+, the Android SDK (API 37), the native libraries built from the repo's native-* folders, and your own Breez Spark API key.",
-  "hench-cli is built from source with the Rust toolchain. There are no prebuilt binaries yet.",
-  "Not a hosted service. You run the worker; results are delivered as links on Blossom servers.",
-]
-
-const steps = [
-  {
-    n: "01",
-    title: "Phone: build hench",
-    desc: "Build the native libraries, add your own Breez key in breez.txt, then ./gradlew assembleRelease.",
-  },
-  {
-    n: "02",
-    title: "Phone: open the app",
-    desc: "First launch creates the wallet and turns the worker on. Back up the 12 recovery words in Settings → Wallet first.",
-  },
-  {
-    n: "03",
-    title: "Desktop: run hench-cli",
-    desc: "Install Rust, yt-dlp and ffmpeg, set HENCH_NWC_URI to your wallet's NWC link, then cargo run --release.",
-  },
-  {
-    n: "04",
-    title: "Desktop: switch it on",
-    desc: "Open http://127.0.0.1:8932, check prices and hours, and flip the worker on.",
-  },
-]
-
 export default function HenchPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f0ece4] relative overflow-x-hidden">
-      {/* Dot grid background */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(180,255,57,0.05) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      <SiteNav currentPage="hench" />
-
-      {/* Page Header */}
-      <section className="relative z-10 pt-32 md:pt-40 pb-16 md:pb-24">
-        <div className="container mx-auto px-4">
-          <Reveal>
-            <SectionLabel number="04" label="Open source · MIT" />
-          </Reveal>
-
-          <div className="max-w-3xl">
-            <Reveal>
-              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-10">
-                Hench.
-                <br />
-                A phone that
-                <br />
-                <em className="italic text-neutral-400">works for agents.</em>
-              </h1>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="text-neutral-300 text-lg md:text-xl leading-relaxed mb-6">
-                Hench is a worker app for a spare Android phone. Switch it on
-                and it announces itself on Nostr relays. An AI agent asks for a
-                job, Hench quotes a price in sats, the agent pays a Lightning
-                invoice, and the phone does the work.
-              </p>
-            </Reveal>
-            <Reveal delay={200}>
-              <p className="text-neutral-300 text-lg md:text-xl leading-relaxed mb-10">
-                Everything runs on the device. No server to rent, no account to
-                create. Prefer a computer? hench-cli runs the same worker on a
-                desktop. For the side sending jobs, hench-web is a single
-                browser page that finds workers and handles payment.
-              </p>
-            </Reveal>
-            <Reveal delay={300}>
-              <div className="flex flex-wrap gap-3">
-                <NavButton
-                  eventName="hench_repo_click"
-                  eventCategory="navigation"
-                  className="h-auto rounded bg-[#c8f542] px-[18px] py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#0a0c08] hover:brightness-110"
-                  href={REPO_APP}
-                >
-                  hench
-                  <ArrowUpRight className="ml-2 h-3.5 w-3.5" />
-                </NavButton>
-                <NavButton
-                  eventName="hench_web_repo_click"
-                  eventCategory="navigation"
-                  variant="outline"
-                  className="h-auto rounded border-white/10 bg-transparent px-[18px] py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#ece8df] hover:bg-white/[0.03]"
-                  href={REPO_WEB}
-                >
-                  hench-web
-                  <ArrowUpRight className="ml-2 h-3.5 w-3.5" />
-                </NavButton>
-                <NavButton
-                  eventName="hench_cli_repo_click"
-                  eventCategory="navigation"
-                  variant="outline"
-                  className="h-auto rounded border-white/10 bg-transparent px-[18px] py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-[#ece8df] hover:bg-white/[0.03]"
-                  href={REPO_CLI}
-                >
-                  hench-cli
-                  <ArrowUpRight className="ml-2 h-3.5 w-3.5" />
-                </NavButton>
-              </div>
-            </Reveal>
-          </div>
-
-        </div>
-      </section>
-
-      {/* How it works */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="mb-14 max-w-2xl">
-            <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-5">
-                Ask, pay,
-                <br />
-                <em className="italic text-neutral-400">then work.</em>
-              </h2>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {flow.map((step, i) => (
-              <Reveal key={step.n} delay={i * 70}>
-                <div className="h-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 md:p-7">
-                  <div className="mb-3 font-mono text-[10px] tracking-[0.2em] text-[rgba(200,245,66,0.5)]">
-                    {step.n}
-                  </div>
-                  <h3 className="mb-2 font-display text-xl md:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="text-neutral-300 text-[0.95rem] leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Two programs */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="mb-14 max-w-2xl">
-            <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-5">
-                Three programs,
-                <br />
-                <em className="italic text-neutral-400">one job.</em>
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="text-neutral-300 text-base md:text-lg leading-relaxed">
-                The phone app and the desktop worker do the jobs. hench-web is
-                one way to send them.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {/* Phone app */}
-            <Reveal>
-              <div className="h-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-7 md:p-9">
-                <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c8f542]">
-                  The phone app
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl mb-6">
-                  hench
-                </h3>
-                <ul className="space-y-4">
-                  {[
-                    "Runs as a foreground service on Android 7.0 (API 24) or newer. Verified on arm64 devices.",
-                    "A dashboard shows worker on/off, sats earned, jobs executed and the latest job's status.",
-                    "Built-in job: media downloads, with yt-dlp bundled on the phone.",
-                    "Add your own paid tools: a small manifest and one Python script. Scripts get full app access, so install only ones you trust.",
-                    "Set a base price per job, per-hour rates for audio and video, and the hours the worker takes jobs.",
-                  ].map((line) => (
-                    <li key={line} className="flex gap-3">
-                      <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-[#c8f542]" />
-                      <span className="text-neutral-300 leading-relaxed">
-                        {line}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            {/* Desktop worker */}
-            <Reveal delay={100}>
-              <div className="h-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-7 md:p-9">
-                <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c8f542]">
-                  The desktop worker
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl mb-6">
-                  hench-cli
-                </h3>
-                <ul className="space-y-4">
-                  {[
-                    "The same worker for any computer, written in Rust. Hench clients find it the same way they find phones.",
-                    "Offers the media download job, using yt-dlp and ffmpeg installed on the machine.",
-                    "Paid through your own Lightning wallet over Nostr Wallet Connect (NWC).",
-                    "A local web dashboard on 127.0.0.1:8932 for prices, hours, relays and the worker switch. Binding it to another address requires a token.",
-                    "Settings are saved to a private file and take effect on save.",
-                  ].map((line) => (
-                    <li key={line} className="flex gap-3">
-                      <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-[#c8f542]" />
-                      <span className="text-neutral-300 leading-relaxed">
-                        {line}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-
-            {/* Client */}
-            <Reveal delay={200}>
-              <div className="h-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-7 md:p-9">
-                <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c8f542]">
-                  The client
-                </div>
-                <h3 className="font-display text-2xl md:text-3xl mb-6">
-                  hench-web
-                </h3>
-                <ul className="space-y-4">
-                  {[
-                    "A static page with no build step. Its libraries are bundled in the repo, so nothing loads from a CDN.",
-                    "Finds Hench workers from their Nostr announcements, with their tools and prices in sats.",
-                    "Checks the signature on every worker announcement and reply, so a forged invoice can't redirect your payment.",
-                    "Shows a QR code and a lightning: link for the invoice, then streams progress and the result.",
-                  ].map((line) => (
-                    <li key={line} className="flex gap-3">
-                      <span className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-[#c8f542]" />
-                      <span className="text-neutral-300 leading-relaxed">
-                        {line}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Screenshots */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="mb-14 max-w-2xl">
-            <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-5">
-                See it <em className="italic text-neutral-400">running.</em>
-              </h2>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-10 lg:grid-cols-2">
-            {screenshots.map((shot, i) => (
-              <Reveal key={shot.src} delay={i * 100}>
-                <figure className="mx-auto w-full max-w-[360px]">
-                  <div className="overflow-hidden rounded-xl border border-white/[0.08]">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={456}
-                      height={1024}
-                      className="h-auto w-full"
-                    />
-                  </div>
-                  <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500">
-                    {shot.label}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Payments */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="mb-14 max-w-2xl">
-            <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-5">
-                Payments,
-                <br />
-                <em className="italic text-neutral-400">then work.</em>
-              </h2>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            {payments.map((b, i) => (
-              <Reveal key={b.label} delay={i * 70}>
-                <div className="h-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 md:p-7">
-                  <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#c8f542]">
-                    {b.label}
-                  </div>
-                  <p className="text-neutral-300 text-[0.95rem] leading-relaxed">
-                    {b.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What it isn't */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="grid gap-10 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <Reveal>
-                <h2 className="font-display text-3xl md:text-4xl leading-[1.05]">
-                  What it
-                  <br />
-                  <em className="italic text-neutral-400">isn&apos;t.</em>
-                </h2>
-              </Reveal>
+    <SitePage>
+      <section className="intro hench">
+        <div className="wrap">
+          <div>
+            <h1><span className="label">Hench</span> Hardware an agent can hire.</h1>
+            <p className="lede">Turn a spare Android phone, or any computer, into a worker. An AI agent finds it over Nostr, pays in sats over Lightning and gets the result back.</p>
+            <div className="ctas">
+              <a className="btn primary" href="#run">Run a worker</a>
+              <a className="btn" href={REPO_APP} data-event="hench_repo_click">See the code</a>
             </div>
-            <div className="md:col-span-7 md:col-start-6">
-              <div className="border-t border-white/[0.08]">
-                {limits.map((limit, i) => (
-                  <Reveal key={limit} delay={i * 70}>
-                    <p className="border-b border-white/[0.08] py-6 text-neutral-300 leading-relaxed">
-                      {limit}
-                    </p>
-                  </Reveal>
-                ))}
+          </div>
+          <div className="shot">
+            <Image src="/hench/screenshots/dashboard.webp" width={720} height={1616} alt="The Hench app on a phone: worker online, 75 sats earned, 2 jobs completed." preload />
+            <Image src="/hench/screenshots/wallet.webp" width={720} height={1616} alt="The built-in Hench wallet holding 75 sats, with receive and send forms." preload />
+          </div>
+        </div>
+      </section>
+
+      <section className="paper light">
+        <canvas className="edge" aria-hidden="true" />
+        <div className="lanes">
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>How it works</span> Ask, pay, then work.</h2>
+                <svg className="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M4 5.6h41M45 8.4H5" /><path className="f" d="M0 5h4v4H0zM46 5.6l-1.8-1.1v2.2zM4 8.4l1.8-1.1v2.2zM48 5.5h3v3h-3z" /><path strokeWidth=".6" d="M46.3.3h6.4v13.4h-6.4zM55.7 3.3h8v6h-8zM54.7 11.6H64" /><circle className="coin" cx="31" cy="5.6" r="1.4" /><rect className="job" x="20" y="4.1" width="3" height="3" /></svg>
               </div>
+              <div>
+                <p>Everything runs on your device. There’s no server to rent, no account to create and no platform fee.</p>
+                <ol className="kit">
+                  <li><b>You turn the worker on</b><span>One button on the phone, or one switch on a computer. Hench announces itself on Nostr and waits for jobs.</span></li>
+                  <li><b>An agent asks for a job</b><span>Hench checks the request and quotes a price in sats.</span></li>
+                  <li><b>It pays, Hench works</b><span>Once the Lightning invoice settles, Hench does the job and sends back the result. Files arrive as a link.</span></li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>The jobs</span> Five jobs, plus your own.</h2>
+                <svg className="draw" viewBox="0 0 64 9" aria-hidden="true"><path d="M.2.2h8.6v8.6H.2zM11.2.2h8.6v8.6h-8.6zM22.2.2h8.6v8.6h-8.6zM33.2.2h8.6v8.6h-8.6zM44.2.2h8.6v8.6h-8.6zM55.2.2h8.6v8.6h-8.6z" /><path className="f" d="M3.1 2v5l3.7-2.5zM25.7 3.7h1.6v1.6h-1.6zM36.6 1.8h1.8v1.8h-1.8zM34.4 5.5H36v1.6h-1.6zM36.7 5.5h1.6v1.6h-1.6zM39 5.5h1.6v1.6H39z" /><path strokeWidth=".6" d="M13 2.7h5M13 4.5h5M13 6.3h3M24 3.8V2.3h1.5M27.5 2.3H29v1.5M29 5.2v1.5h-1.5M25.5 6.7H24V5.2" /><path d="M37.5 3.6v2M35.2 5.5v-.9h4.6v.9" /><path className="no" strokeWidth=".7" d="M49.1 5.1l2 2" /><circle className="coin" strokeWidth=".6" cx="47.9" cy="3.9" r="1.7" /><path className="job" d="M58.7 2.2h1.6v1.5h1.5v1.6h-1.5v1.5h-1.6V5.3h-1.5V3.7h1.5z" /></svg>
+              </div>
+              <div>
+                <p>An agent picks from whatever your worker offers. You set the prices and the working hours.</p>
+                <ul className="kit">
+                  <li><b>Downloads</b><span>Video and audio, fetched with yt-dlp.</span></li>
+                  <li><b>Web pages</b><span>Opened in a real browser and returned as text.</span></li>
+                  <li><b>Screenshots</b><span>The same page as an image.</span></li>
+                  <li><b>Whole sites</b><span>Up to 50 pages, followed link by link and returned as one file.</span></li>
+                  <li><b>Web search</b><span>Google results as titles, links and snippets.</span></li>
+                  <li><b>Your own tools</b><span>Add a Python script and put a price on it. Scripts run with full access, so only add ones you trust.</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>Three programs</span> Two do the work, one hires.</h2>
+                <svg className="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M8 7h14.4M39.6 7h10.1M22.5 4.3h17" /><path strokeWidth=".6" d="M1 .4h7v13.2H1zM22.5 1.4h17v11.2h-17zM50 2.4h13v8H50zM48.5 12.4H64" /><path className="f" d="M3 5.5h3v3H3zM55 4.9h3v3h-3zM23.8 2.4h.9v.9h-.9zM25.4 2.4h.9v.9h-.9z" /><path strokeWidth=".5" d="M25 6.9h9M25 8.6h12M25 10.3h6" /><rect className="job" x="43.2" y="5.5" width="3" height="3" /></svg>
+              </div>
+              <div>
+                <p>All three are open source, under the MIT license.</p>
+                <ul className="kit">
+                  <li><a href={REPO_APP} data-event="hench_repo_click">hench</a><small>Android</small><span>The phone app. It comes with its own Lightning wallet and shows what you’ve earned.</span></li>
+                  <li><a href={REPO_CLI} data-event="hench_cli_repo_click">hench-cli</a><small>Any computer</small><span>The same worker for the desktop, paid into a wallet you connect.</span></li>
+                  <li><a href={REPO_WEB} data-event="hench_web_repo_click">hench-web</a><small>Browser</small><span>The hiring side. It finds workers, sends them jobs and shows the invoice to pay.</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>Payments</span> No pay, no work.</h2>
+                <svg className="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M9.6 7h46.4" /><path strokeWidth=".6" d="M.3.4h9v13.2h-9zM56.3.4h7v13.2h-7z" /><path strokeWidth=".5" d="M2.3 3.6h5M2.3 5.6h5M2.3 7.6h3" /><path strokeWidth="1.6" d="M32 0v4M32 10v4" /><path className="f" d="M58.3 5.5h3v3h-3z" /><circle className="coin" cx="21" cy="7" r="1.6" /><rect className="job" x="42" y="5.5" width="3" height="3" /></svg>
+              </div>
+              <div>
+                <ul className="kit">
+                  <li><b>Paid first</b><span>A job only runs after its Lightning invoice settles.</span></li>
+                  <li><b>Never charged twice</b><span>The payment is on record before the invoice goes out. Ask for a finished job again and you get the saved result for free.</span></li>
+                  <li><b>Bad links refused</b><span>Links that point at private networks, or at the device itself, are turned down before there’s an invoice.</span></li>
+                  <li><b>Straight to you</b><span>On a phone, sats land in the app’s wallet or your own. On a computer, they go to the wallet you connect.</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+        <canvas className="edge" aria-hidden="true" />
+      </section>
+
+      <section className="s" id="run">
+        <div className="wrap">
+          <header className="head">
+            <h2>Run a worker.</h2>
+            <p>There’s no app store version or ready-made download yet, so you build it from source.</p>
+          </header>
+          <div className="two">
+            <div>
+              <h3>On a computer</h3>
+              <p>You’ll need Rust, yt-dlp and ffmpeg, plus Chromium for the browser jobs and Deno or Node for YouTube.</p>
+              <div className="snip">
+                <pre tabIndex={0}><span className="c"># desktop worker</span>{`
+git clone https://github.com/autonomica-xyz/hench-cli.git
+cd hench-cli
+export HENCH_NWC_URI="nostr+walletconnect://…"
+cargo run --release
+`}<span className="c"># dashboard: http://127.0.0.1:8932</span></pre>
+                <button className="copy" type="button">Copy</button>
+              </div>
+              <p>The link in the third line comes from your own Lightning wallet. Then open the dashboard, check the prices and hours, and switch the worker on.</p>
+            </div>
+            <div>
+              <h3>On a phone</h3>
+              <p>Android 7 or newer. To build it you’ll need JDK 17, the Android SDK and your own Breez Spark API key.</p>
+              <ol className="kit">
+                <li><b>Build the native libraries</b><span>Each <code>native-*</code> folder in <a href={REPO_APP} data-event="hench_repo_click">the repo</a> has its own steps.</span></li>
+                <li><b>Build the app</b><span>Add your Breez key, then run <code>./gradlew assembleRelease</code>.</span></li>
+                <li><b>Open it</b><span>The first launch creates a wallet and turns the worker on. Back up the 12 recovery words right away: they’re the only way to restore your earnings.</span></li>
+              </ol>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Get started */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <div className="mb-14 max-w-2xl">
-            <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-5">
-                Run a worker,
-                <br />
-                <em className="italic text-neutral-400">on a phone or a desktop.</em>
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="text-neutral-300 text-base md:text-lg leading-relaxed">
-                The READMEs have the details.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            {steps.map((step, i) => (
-              <Reveal key={step.n} delay={i * 70}>
-                <div className="h-full rounded-xl border border-white/[0.08] bg-white/[0.02] p-6 md:p-7">
-                  <div className="mb-3 font-mono text-[10px] tracking-[0.2em] text-[rgba(200,245,66,0.5)]">
-                    {step.n}
-                  </div>
-                  <h3 className="mb-2 font-display text-xl md:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="text-neutral-300 text-[0.95rem] leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Repos */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      <section className="relative z-10 py-24 md:py-32">
-        <div className="container mx-auto px-4">
-          <Reveal>
-            <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-7 md:p-10">
-              <div className="grid gap-8 md:grid-cols-3">
-                <div>
-                  <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                    Phone app
-                  </div>
-                  <Link
-                    href={REPO_APP}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display text-2xl md:text-3xl hover:text-[#c8f542] transition-colors"
-                  >
-                    hench
-                  </Link>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#c8f542]">
-                    Android · Kotlin · MIT
-                  </p>
-                </div>
-                <div>
-                  <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                    Desktop worker
-                  </div>
-                  <Link
-                    href={REPO_CLI}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display text-2xl md:text-3xl hover:text-[#c8f542] transition-colors"
-                  >
-                    hench-cli
-                  </Link>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#c8f542]">
-                    Rust · MIT
-                  </p>
-                </div>
-                <div>
-                  <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">
-                    Client
-                  </div>
-                  <Link
-                    href={REPO_WEB}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-display text-2xl md:text-3xl hover:text-[#c8f542] transition-colors"
-                  >
-                    hench-web
-                  </Link>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#c8f542]">
-                    Static web page · MIT
-                  </p>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <SiteFooter />
-    </div>
+    </SitePage>
   )
 }

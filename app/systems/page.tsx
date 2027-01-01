@@ -1,180 +1,83 @@
-import Link from "next/link"
-import type { Metadata } from "next"
-import SiteNav from "@/components/site-nav"
-import SiteFooter from "@/components/site-footer"
-import { SectionLabel, StatusBadge } from "@/components/section-label"
-import { Reveal } from "@/components/reveal"
 import NewsletterSignup from "@/components/newsletter-signup"
+import SitePage from "@/components/site-page"
+import { pageMeta } from "@/lib/page-meta"
 
-export const metadata: Metadata = {
-  title: "Systems - Autonomica",
-  description:
-    "The tools we build as we need them. AI operations suite, knowledgeable agents, and open source blueprints for autonomous business.",
-  alternates: { canonical: "/systems" },
-  openGraph: {
-    title: "Systems - Autonomica",
-    description:
-      "The tools we build as we need them. AI operations suite, knowledgeable agents, and open source blueprints for autonomous business.",
-    url: "https://autonomica.xyz/systems",
-    siteName: "Autonomica",
-    images: [
-      {
-        url: "https://autonomica.xyz/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Systems - Autonomica",
-      },
-    ],
-  },
-}
-
-const products = [
-  {
-    number: "01",
-    title: "AI Operations Suite",
-    status: "IN.DEV",
-    active: false,
-    paragraphs: [
-      "Running one AI agent is simple. Running dozens of them across every department of a business, each with different tools, permissions, and failure modes, is an unsolved problem. The AI Operations Suite is our answer: a management layer for deploying, configuring, and monitoring AI agents at scale.",
-      "Concretely, this means a dashboard where you can see every agent that's running, what it's doing, how it performed on its last task, and what it's about to do next. You can adjust an agent's configuration without redeploying it. You can set up orchestration rules (\"if the customer support agent escalates, route to the sales agent\") without writing code. You can kill a misbehaving agent and have its tasks redistributed automatically.",
-      "We're building this because we need it. Autonomica runs on these agents, and managing them through config files and manual monitoring stopped scaling months ago. The operations suite is the control plane we wish existed. It's in active development and we're using it internally as the primary test environment.",
-    ],
-  },
-  {
-    number: "02",
-    title: "Agents Managing Agents",
-    status: "TESTING",
-    active: true,
-    paragraphs: [
-      "One agent can handle a task. But running a business means hundreds of tasks happening concurrently, with dependencies between them, and somebody needs to decide what runs when, catch failures, reallocate work, and spin up new agents when load spikes. That somebody shouldn't be a human refreshing a dashboard. It should be another agent.",
-      "Agents Managing Agents is our orchestration layer: supervisor agents that deploy worker agents, monitor their output, intervene when things go sideways, and scale capacity up or down based on actual demand. A supervisor agent doesn't just dispatch tasks. It evaluates whether the worker's output met the criteria, decides whether to retry or escalate, and adjusts the worker's configuration based on patterns it observes over time. The hierarchy can go multiple levels deep. A department-level agent coordinates team-level agents, which each manage individual task agents.",
-      "This is how you get from \"one founder with some AI tools\" to \"one founder running an entire company.\" You don't hire more people. You give your best agents the ability to manage other agents. We're testing this internally now, and the results are clear: the bottleneck in scaling agentic work was never the agents themselves. It was the human trying to orchestrate all of them.",
-    ],
-  },
-  {
-    number: "03",
-    title: "Blueprints & Marketplace",
-    status: "PLANNED",
-    active: false,
-    paragraphs: [
-      "Every system we build at Autonomica produces a byproduct: a pattern that someone else could reuse. The customer support agent we configured, the deployment pipeline we wired up, the financial monitoring dashboard we built. These are all replicable, and we plan to make them available as open source blueprints.",
-      "Blueprints aren't documentation. They're runnable configurations: agent definitions, prompt templates, tool integrations, and orchestration rules packaged so you can fork them and adapt them to your context. The marketplace adds a layer on top: agent configurations that other operators have built and validated, available to deploy directly or modify.",
-      "This is planned, not built. We need to get our own operations suite stable before we can package our patterns for external use. The vision is straightforward: reduce the time from \"I want an AI agent that handles X\" to \"I have one running\" from weeks to hours. We'll share more specifics when we're closer to shipping.",
-    ],
-  },
-]
+export const metadata = pageMeta(
+  "/systems",
+  "Systems · Autonomica",
+  "The systems Autonomica is building to run many agents at once: an operations suite, agents that manage agents, and open-source blueprints."
+)
 
 export default function SystemsPage() {
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f0ece4] relative overflow-x-hidden">
-      {/* Dot grid background */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(180,255,57,0.05) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      <SiteNav currentPage="systems" />
-
-      {/* Page Header */}
-      <section className="relative z-10 pt-32 md:pt-40 pb-20 md:pb-28">
-        <div className="container mx-auto px-4">
-          <Reveal>
-            <SectionLabel number="02" label="Systems" />
-          </Reveal>
-
-          <div className="max-w-3xl">
-            <Reveal>
-              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-10">
-                Tools we build
-                <br />
-                <em className="italic text-neutral-400">as we need them.</em>
-              </h1>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="text-neutral-300 text-lg md:text-xl leading-relaxed mb-6">
-                Autonomica builds products that solve our own problems first. Every tool listed here exists because we hit a wall running our AI-operated company and had to build something to get past it. They pay the bills and might be useful to people doing something similar.
-              </p>
-            </Reveal>
-            <Reveal delay={200}>
-              <p className="text-neutral-300 text-lg md:text-xl leading-relaxed">
-                Three products, each at a different stage. We're honest about where things stand.
-              </p>
-            </Reveal>
-          </div>
+    <SitePage light>
+      <section className="paper light">
+        <div className="wrap mission">
+          <p className="label">Systems</p>
+          <h1>Tools we build <em>as we need them.</em></h1>
+          <p>Each of these started with a problem we hit while running agents ourselves.</p>
+          <p>There are three, and they’re at different stages. We say which is which.</p>
         </div>
-      </section>
 
-      {/* Products */}
-      {products.map((product, i) => (
-        <div key={product.number}>
-          {/* Divider */}
-          <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-          <section className="relative z-10 py-24 md:py-32">
-            <div className="container mx-auto px-4">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-                {/* Number + Title + Status */}
-                <div className="md:col-span-4">
-                  <Reveal>
-                    <span className="font-mono font-medium text-[11px] tracking-[0.25em] text-lime-400/40 block mb-4">
-                      {product.number}
-                    </span>
-                    <h2 className="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] mb-6">
-                      {product.title}
-                    </h2>
-                    <StatusBadge active={product.active}>
-                      {product.status}
-                    </StatusBadge>
-                  </Reveal>
-                </div>
-
-                {/* Content */}
-                <div className="md:col-span-7 md:col-start-6 space-y-6">
-                  {product.paragraphs.map((p, j) => (
-                    <Reveal key={j} delay={80 + j * 60}>
-                      <p className="text-neutral-300 text-base md:text-lg leading-relaxed">
-                        {p}
-                      </p>
-                    </Reveal>
-                  ))}
-                </div>
+        <div className="lanes">
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>In development</span> AI operations suite</h2>
+                <svg className="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M.2.2h63.6v13.6H.2zM13 .2v13.6" /><path strokeWidth=".6" d="M2.5 3h8M2.5 5.5h6M2.5 8h8M2.5 10.5h5" /><path className="f" d="M16.2 2.2h3.6v3.6h-3.6zM23 2.2h3.6v3.6H23zM36.6 2.2h3.6v3.6h-3.6zM43.4 2.2H47v3.6h-3.6zM50.2 2.2h3.6v3.6h-3.6zM16.2 8.2h3.6v3.6h-3.6zM29.8 8.2h3.6v3.6h-3.6zM36.6 8.2h3.6v3.6h-3.6zM50.2 8.2h3.6v3.6h-3.6zM57 8.2h3.6v3.6H57z" /><path d="M30 2.4h3.2v3.2H30zM57.2 2.4h3.2v3.2h-3.2zM23.2 8.4h3.2v3.2h-3.2z" /><rect className="job" x="43.4" y="8.2" width="3.6" height="3.6" /></svg>
+              </div>
+              <div>
+                <p>Running one agent is simple. Running dozens, each with its own tools, permissions and ways to fail, isn’t. This is one place to start, configure and watch all of them.</p>
+                <p>You see what every agent is doing, how its last task went and what it will do next. You can change its settings while it runs, or stop it and give its work to another agent.</p>
+                <p>Two of our earlier tools already do parts of this:</p>
+                <ul className="kit">
+                  <li><a href="https://github.com/autonomica-xyz/clanker-control">Clanker Control</a><small>Feb 2026</small><span>Every OpenClaw and OpenCode agent live on one screen.</span></li>
+                  <li><a href="https://github.com/autonomica-xyz/opencode-orchestrator">OpenCode Orchestrator</a><small>Feb 2026</small><span>Coding agents on several machines, run from one terminal.</span></li>
+                </ul>
               </div>
             </div>
-          </section>
+          </article>
+
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>In testing</span> Agents managing agents</h2>
+                <svg className="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M4 7h22M15 2v10M15 2h11M15 12h11M29 2h13M29 7h13M29 12h13" /><path className="f" d="M0 5h4v4H0zM26 .5h3v3h-3zM26 5.5h3v3h-3zM26 10.5h3v3h-3z" /><path strokeWidth="2" strokeDasharray="2 1.3" d="M42 2h22M42 7h22M42 12h22" /><rect className="job" x="34" y="5.5" width="3" height="3" /></svg>
+              </div>
+              <div>
+                <p>One agent can handle a task. With hundreds of tasks at once, somebody has to decide what runs when, catch the failures and hand work over. We think that should be another agent.</p>
+                <p>A supervisor starts the workers, checks what they deliver, and decides whether to try again, change something or ask a human. Supervisors can have supervisors too.</p>
+                <p>We’re testing this on our own work. The bottleneck was never the agents. It was the human trying to coordinate them.</p>
+              </div>
+            </div>
+          </article>
+
+          <article className="lane">
+            <div className="wrap">
+              <div>
+                <h2><span>Planned</span> Blueprints and marketplace</h2>
+                <svg className="draw" viewBox="0 0 64 14" aria-hidden="true"><path className="f" d="M2 2.2h3.2v3.2H2zM8.4 2.2h3.2v3.2H8.4zM5.2 8.6h3.2v3.2H5.2z" /><path d="M.2.2h13.2v13.6H.2zM3.6 5.4v1.6H10V5.4M6.8 7v1.6M13.4 7h11" /><path strokeDasharray=".9 .7" d="M24.4.2h11.2v13.6H24.4zM38.6.2h11.2v13.6H38.6zM52.6.2h11.2v13.6H52.6z" /><rect className="job" x="17.5" y="5.5" width="3" height="3" /></svg>
+              </div>
+              <div>
+                <p>Every system we build leaves a pattern that someone else could use. We plan to publish those as open-source blueprints: agents, prompts, tool connections and rules, packaged so you can copy them and make them yours.</p>
+                <p>The marketplace would add setups that other people have built and tested.</p>
+                <p>This is a plan, not a product. The operations suite has to be stable first.</p>
+              </div>
+            </div>
+          </article>
         </div>
-      ))}
+        <canvas className="edge" aria-hidden="true" />
+      </section>
 
-      {/* Divider */}
-      <div className="relative z-10 w-full h-px bg-gradient-to-r from-transparent via-lime-400/20 to-transparent" />
-
-      {/* CTA Section */}
-      <section className="relative z-10 py-32 md:py-40">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <Reveal>
-              <h2 className="font-display text-4xl md:text-5xl leading-[1.05] mb-6">
-                Get early
-                <br />
-                <em className="italic text-lime-400">access.</em>
-              </h2>
-            </Reveal>
-            <Reveal delay={100}>
-              <p className="text-neutral-300 text-lg leading-relaxed mb-12">
-                We ship to our mailing list first. Sign up to get access to tools as they move from internal use to public release.
-              </p>
-            </Reveal>
-            <Reveal delay={200}>
-              <NewsletterSignup />
-            </Reveal>
+      <section className="s follow">
+        <div className="wrap head">
+          <h2>Get early access.</h2>
+          <div>
+            <p>Sign up to hear first when something here is ready for other people to use.</p>
+            <NewsletterSignup />
           </div>
         </div>
       </section>
-
-      <SiteFooter />
-    </div>
+    </SitePage>
   )
 }

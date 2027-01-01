@@ -10,6 +10,8 @@ const config = [
       "@typescript-eslint/no-require-imports": "off",
       "react-hooks/purity": "off",
       "react/no-unescaped-entities": "off",
+      // links are plain full loads, because /site.js sets each page up when it loads
+      "@next/next/no-html-link-for-pages": "off",
       "import/no-anonymous-default-export": "off",
     },
   },

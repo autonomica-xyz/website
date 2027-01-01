@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://autonomica.xyz/og-image.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://autonomica.xyz/#organization","name":"Autonomica","url":"https://autonomica.xyz/","description":"Autonomica is an AI research lab researching and building infrastructure for autonomous AI agents.","sameAs":["https://github.com/autonomica-xyz"]},{"@type":"WebSite","@id":"https://autonomica.xyz/#website","url":"https://autonomica.xyz/","name":"Autonomica","publisher":{"@id":"https://autonomica.xyz/#organization"}}]}</script>
   <meta name="theme-color" content="#0b0a09">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0a09'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23d26f55'/%3E%3C/svg%3E">
+  <link rel="icon" href="/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Special+Gothic:wght@400..700&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
@@ -37,6 +37,7 @@
       <nav class="nav" aria-label="Main">
         <a href="#products">Products</a>
         <a href="#research">Research</a>
+        <a href="/blog">Blog</a>
         <a href="https://github.com/autonomica-xyz">GitHub</a>
       </nav>
     </div>
@@ -71,7 +72,7 @@
           <p class="label">Our mission</p>
           <h2>Agents that work on their own, so one human can do <em>incredible</em> <span class="nb"><em>things</em><span class="dot" data-dock>.</span></span></h2>
           <p>Autonomica is a research lab. We research and build what agents need to do real work without someone watching every step.</p>
-          <p>We try it on ourselves first. Parts of the lab already run on agents: ops, code and deploys.</p>
+          <p>We try it on ourselves first. Parts of the lab already run on agents: ops, code and deploys. <a href="/mission">More about our mission</a></p>
         </header>
       </div>
       <canvas class="edge" aria-hidden="true"></canvas>
@@ -91,16 +92,16 @@
           <article class="tile hench" id="hench">
             <div class="tile-text">
               <p class="name">Hench</p>
-              <h3>Hardware an agent can <span class="nb">hire<span class="dot" data-dock>.</span></span></h3>
+              <h3><a href="/hench">Hardware an agent can <span class="nb">hire<span class="dot" data-dock>.</span></span></a></h3>
               <p>Turn a spare Android phone or any computer into a worker. Agents find it over Nostr, pay in sats over Lightning and get the result back as a link.</p>
-              <p class="links"><a href="https://github.com/autonomica-xyz/hench">Android app</a><a href="https://github.com/autonomica-xyz/hench-cli">Desktop worker</a><a href="https://github.com/autonomica-xyz/hench-web">Web dashboard</a></p>
+              <p class="links"><a href="/hench">How Hench works</a><a href="https://github.com/autonomica-xyz/hench">Android app</a><a href="https://github.com/autonomica-xyz/hench-cli">Desktop worker</a><a href="https://github.com/autonomica-xyz/hench-web">Web dashboard</a></p>
             </div>
             <div class="shot"><img src="/hench/screenshots/dashboard.webp" width="720" height="1616" alt="The Hench app on a phone: worker online, 75 sats earned, 2 jobs completed." loading="lazy"><img src="/hench/screenshots/wallet.webp" width="720" height="1616" alt="The built-in Hench wallet holding 75 sats, with receive and send forms." loading="lazy"></div>
             <details>
               <summary>Run a worker</summary>
               <p>Media downloads, real-browser fetches, screenshots, site scrapes, web search, and your own Python tools. Written in Rust.</p>
               <div class="snip">
-<pre><span class="c"># desktop worker</span>
+<pre tabindex="0"><span class="c"># desktop worker</span>
 git clone https://github.com/autonomica-xyz/hench-cli.git
 cd hench-cli
 export HENCH_NWC_URI="nostr+walletconnect://…"
@@ -114,16 +115,16 @@ cargo run --release
           <article class="tile spare" id="sparehour">
             <div class="tile-text">
               <p class="name">Sparehour</p>
-              <h3>Every GPU gets a <span class="nb">job<span class="dot" data-dock>.</span></span></h3>
+              <h3><a href="/sparehour">Every GPU gets a <span class="nb">job<span class="dot" data-dock>.</span></span></a></h3>
               <p>Run big batches yourself instead of paying an API for them. One queue covers every machine you have: NVIDIA, AMD, spare CPU or a rented GPU.</p>
-              <p class="links"><a href="https://github.com/autonomica-xyz/sparehour">Controller</a><a href="https://github.com/autonomica-xyz/sparehour-worker">Worker</a></p>
+              <p class="links"><a href="/sparehour">How Sparehour works</a><a href="https://github.com/autonomica-xyz/sparehour">Controller</a><a href="https://github.com/autonomica-xyz/sparehour-worker">Worker</a></p>
             </div>
             <div class="shot"><img src="/sparehour/screenshots/controller-dashboard.webp" width="1400" height="1000" alt="The Sparehour dashboard: 2 jobs running, 4 queued, 18 succeeded, with the backlog due to drain in about 37 seconds." loading="lazy"></div>
             <details>
               <summary>Run the queue</summary>
               <p>Image generation, transcription, translation and prompt batches, matched on VRAM, GPU model, provider and installed models. Python. Controller GPL-3.0, worker MIT.</p>
               <div class="snip">
-<pre><span class="c"># controller</span>
+<pre tabindex="0"><span class="c"># controller</span>
 git clone https://github.com/autonomica-xyz/sparehour.git
 cd sparehour &amp;&amp; python3 -m venv .venv
 .venv/bin/pip install .
@@ -147,7 +148,7 @@ cd sparehour &amp;&amp; python3 -m venv .venv
               <svg class="draw" viewBox="0 0 64 14" aria-hidden="true"><path d="M4 7h32M19 2v10M19 2h17M19 12h17M36 .2h27.8v3.6H36zM36 5.2h27.8v3.6H36zM36 10.2h27.8v3.6H36z"/><path stroke-width="1" d="M.5 5.5h3v3h-3z"/><path stroke-width="2" stroke-dasharray="2 1.3" d="M37.7 2h25.1M37.7 7h15.2M37.7 12h21.8"/><rect class="job" data-dock x="26" y=".5" width="3" height="3"/></svg>
             </div>
             <div>
-              <p>Starting agents is easy. Keeping track of them across several machines is the hard part, and we ran into it early. Our first try was <a href="https://github.com/autonomica-xyz/slack-ai-employee">Slack AI Employee</a> in March 2025, eight months before OpenClaw.</p>
+              <p>Starting agents is easy. Keeping track of them across several machines is the hard part, and we ran into it early. Our first try was <a href="https://github.com/autonomica-xyz/slack-ai-employee">Slack AI Employee</a> in March 2025, eight months before OpenClaw. <a href="/systems">See what we’re building next</a></p>
               <ul class="kit">
                 <li><a href="https://github.com/autonomica-xyz/opencode-orchestrator">OpenCode Orchestrator</a><small>Feb 2026</small><span>Coding agents on several machines, run from one terminal. Another agent can drive it too.</span></li>
                 <li><a href="https://github.com/autonomica-xyz/clanker-control">Clanker Control</a><small>Feb 2026</small><span>Every OpenClaw and OpenCode agent live on one screen. Message one, or all of them.</span></li>
@@ -167,7 +168,7 @@ cd sparehour &amp;&amp; python3 -m venv .venv
             <div>
               <p>The goal is the same results you’d pay an API for, from GPUs you own or rent. That means getting everything out of every one of them.</p>
               <ul class="kit">
-                <li><a href="#sparehour">Sparehour</a><small>Sep 2026</small><span>One queue that keeps all your GPUs busy, owned or rented.</span></li>
+                <li><a href="/sparehour">Sparehour</a><small>Sep 2026</small><span>One queue that keeps all your GPUs busy, owned or rented.</span></li>
               </ul>
             </div>
           </div>
@@ -182,7 +183,7 @@ cd sparehour &amp;&amp; python3 -m venv .venv
             <div>
               <p>Some jobs need a phone, a real browser or someone else’s computer. An agent should be able to find one, pay for that one job and get the result back.</p>
               <ul class="kit">
-                <li><a href="#hench">Hench</a><small>Sep 2026</small><span>Turns a spare phone or computer into a worker that agents can hire by the job.</span></li>
+                <li><a href="/hench">Hench</a><small>Sep 2026</small><span>Turns a spare phone or computer into a worker that agents can hire by the job.</span></li>
                 <li><a href="https://sovereignagents.ai/">Sovereign Agents</a><small>Nov 2026</small><span>Agents that hold their own keys and pay their own way.</span></li>
               </ul>
             </div>
@@ -245,6 +246,7 @@ cd sparehour &amp;&amp; python3 -m venv .venv
           <div class="ctas">
             <a class="btn primary" href="https://github.com/autonomica-xyz">GitHub</a>
             <a class="btn" href="https://x.com/AutonomicaAI">@AutonomicaAI</a>
+            <a class="btn" href="/blog">Blog</a>
             <a class="btn" href="/support">Support our work</a>
           </div>
         </div>
@@ -256,8 +258,8 @@ cd sparehour &amp;&amp; python3 -m venv .venv
     <div class="wrap">
       <p class="sign" aria-hidden="true"><i data-dock="end"></i>Autonomica</p>
       <div class="foot">
-        <p>© 2026 Autonomica · AI research lab</p>
-        <nav aria-label="Footer"><a href="/support">Support</a><a href="mailto:hello@autonomica.xyz">Email</a><a href="https://github.com/autonomica-xyz">GitHub</a><a href="https://x.com/AutonomicaAI">X</a></nav>
+        <p>© Autonomica · AI research lab</p>
+        <nav aria-label="Footer"><a href="/hench">Hench</a><a href="/sparehour">Sparehour</a><a href="/mission">Mission</a><a href="/systems">Systems</a><a href="/blog">Blog</a><a href="/support">Support</a><a href="mailto:hello@autonomica.xyz">Email</a><a href="https://github.com/autonomica-xyz">GitHub</a><a href="https://x.com/AutonomicaAI">X</a></nav>
       </div>
     </div>
   </footer>

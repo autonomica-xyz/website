@@ -11,6 +11,15 @@
     setTimeout(() => { b.textContent = label; }, 1600);
   }); });
 
+  addEventListener("click", (e) => { const a = e.target.closest("[data-event]"); if (a) window.gtag?.("event", a.dataset.event, { category: "navigation", label: a.dataset.event }); });
+
+  /* the header takes the colour of whatever is right below it */
+  const header = $(".top"), papers = $$(".paper");
+  function tint() {
+    const y = header.offsetHeight + 1;
+    header.classList.toggle("light", papers.some((s) => { const r = s.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
+  }
+
   /* section edges dissolve in the ant's cells */
   function edges(p) {
     $$(".edge").forEach((e) => {
@@ -20,8 +29,14 @@
       for (let i = 0; i < w * 8; i++) if (Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1 < (((i / w | 0) + 1) / 8.5) ** 1.5) k.fillRect(i % w, i / w | 0, 1, 1);
     });
   }
-  /* the support page has no ant */
-  if (!hero) { edges(10); addEventListener("resize", () => edges(10)); return; }
+  /* only the home page has an ant */
+  if (!hero) {
+    const fit = () => { edges(parseFloat(getComputedStyle(root).getPropertyValue("--p"))); tint(); };
+    fit();
+    addEventListener("resize", fit);
+    addEventListener("scroll", tint, { passive: true });
+    return;
+  }
 
   /* Langton's ant. White square: turn right. Black square: turn left. Flip it, step forward.
      This nine-square start (B. Naskręcki, 26 Dec 2026, BSD-0) never settles into the usual highway. */
@@ -120,11 +135,10 @@
   const stops = [{ el: hero, to: cell, arrive: work }, ...$$("[data-dock]").map((el) => ({ el, to: () => box(el) }))];
   const top = (s) => s.el.getBoundingClientRect().top;
 
-  const header = $(".top"), papers = $$(".paper");
   function look() {
     const end = scrollY + innerHeight > root.scrollHeight - 8;
     header.classList.toggle("clear", scrollY < 40);
-    header.classList.toggle("light", papers.some((s) => { const r = s.getBoundingClientRect(); return r.top < 34 && r.bottom > 34; }));
+    tint();
     stops.sort((a, b) => top(a) - top(b));
     /* a tall window shows more than the hero at the top of the page, but the agent stays with the hero until you scroll */
     const next = end ? stops.at(-1) : scrollY < 40 ? stops[0] : stops.findLast((s) => top(s) < innerHeight * .62) || stops[0];

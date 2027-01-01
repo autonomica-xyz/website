@@ -1,17 +1,12 @@
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import ImageWithFallback from "@/components/image-with-fallback"
 import { remark } from "remark"
 import html from "remark-html"
 import remarkGfm from "remark-gfm"
-import "../blog.css"
-import SiteNav from "@/components/site-nav"
-import SiteFooter from "@/components/site-footer"
+import SitePage from "@/components/site-page"
 
 async function getBlogPost(slug: string) {
   const postsDirectory = path.join(process.cwd(), "content/blog")
@@ -27,7 +22,8 @@ async function getBlogPost(slug: string) {
   const processedContent = await remark()
     .use(html, { sanitize: false })
     .use(remarkGfm)
-    .process(content)
+    // the title is already the page heading
+    .process(content.replace(/^\s*# .*/, ""))
 
   const contentHtml = processedContent.toString()
   const date = data.date ? new Date(data.date).toISOString() : new Date().toISOString()
@@ -73,17 +69,17 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Post Not Found - Autonomica Blog",
+      title: "Page not found · Autonomica",
       description: "The requested blog post could not be found.",
     }
   }
 
   return {
-    title: `${post.title} - Autonomica Blog`,
+    title: `${post.title} · Autonomica`,
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: `${post.title} - Autonomica Blog`,
+      title: `${post.title} · Autonomica`,
       description: post.description,
       url: `https://autonomica.xyz/blog/${post.slug}`,
       siteName: "Autonomica",
@@ -103,7 +99,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} - Autonomica Blog`,
+      title: `${post.title} · Autonomica`,
       description: post.description,
       creator: "@AutonomicaAI",
       images: [post.image || "https://autonomica.xyz/og-image.jpg"],
@@ -136,101 +132,31 @@ export default async function BlogPostPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#f0ece4] relative">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd) }}
-      />
-      {/* Dot grid */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(180,255,57,0.05) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      <SiteNav currentPage="blog" />
-
-      {/* Back to Blog */}
-      <div className="relative z-10 container mx-auto px-4 pt-24 pb-6">
-        <div className="max-w-3xl mx-auto">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 font-mono font-medium text-xs tracking-[0.1em] uppercase text-neutral-400 hover:text-lime-400 transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Blog
-          </Link>
-        </div>
-      </div>
-
-      {/* Blog Post Header */}
-      <header className="relative z-10 container mx-auto px-4 pb-8">
-        <div className="max-w-3xl mx-auto">
-          {/* Meta */}
-          <div className="flex items-center gap-3 mb-6">
-            <time
-              dateTime={post.date}
-              className="font-mono font-medium text-[11px] tracking-[0.15em] uppercase text-neutral-400"
-            >
+    <SitePage light>
+      <section className="paper light">
+        <article className="wrap mission post">
+          <p className="label">
+            <a href="/blog">Blog</a> ·{" "}
+            <time dateTime={post.date}>
               {new Date(post.date).toLocaleDateString("en-US", {
                 year: "numeric",
-                month: "short",
+                month: "long",
                 day: "numeric",
+                timeZone: "UTC",
               })}
             </time>
-            <span className="text-neutral-400">/</span>
-            <span className="font-mono font-medium text-[11px] tracking-[0.15em] uppercase text-neutral-400">
-              {post.author}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] mb-8">
-            {post.title}
-          </h1>
-
-          {/* Tags */}
-          {post.tags && post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-10">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono font-medium text-[11px] tracking-[0.1em] uppercase px-2 py-1 rounded border border-white/[0.06] text-neutral-400"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Featured Image */}
-          {post.image && post.image.trim() !== "" && (
-            <div className="mb-12 rounded overflow-hidden aspect-video bg-white/[0.03]">
-              <ImageWithFallback
-                src={post.image || "/placeholder.svg"}
-                alt={post.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
-
-          {/* Divider */}
-          <div className="w-full h-px bg-gradient-to-r from-lime-400/20 via-white/5 to-transparent" />
-        </div>
-      </header>
-
-      {/* Blog Post Content - renders trusted local markdown files */}
-      <article className="relative z-10 container mx-auto px-4 pb-24">
-        <div
-          className="max-w-3xl mx-auto markdown-content"
-          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-        />
-      </article>
-
-      <SiteFooter />
-    </div>
+          </p>
+          <h1>{post.title}</h1>
+          <p>{post.description}</p>
+          {/* renders trusted local markdown files */}
+          <div className="prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd) }}
+          />
+        </article>
+        <canvas className="edge" aria-hidden="true" />
+      </section>
+    </SitePage>
   )
 }

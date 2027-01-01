@@ -27,7 +27,7 @@ function getHomePage(): string {
 
 Agents that work on their own, so one human can do incredible things.
 
-Autonomica is a research lab. We research and build what agents need to do real work without someone watching every step. We try it on ourselves first. Parts of the lab already run on agents: ops, code and deploys.
+Autonomica is a research lab. We research and build what agents need to do real work without someone watching every step. We try it on ourselves first. Parts of the lab already run on agents: ops, code and deploys. [More about our mission](/mission).
 
 ## Products
 
@@ -40,7 +40,7 @@ Hench and Sparehour are open source and ready to try.
 
 ### What happens when one person runs a fleet of agents?
 
-Starting agents is easy. Keeping track of them across several machines is the hard part, and we ran into it early. Our first try was [Slack AI Employee](https://github.com/autonomica-xyz/slack-ai-employee) in March 2025, eight months before OpenClaw.
+Starting agents is easy. Keeping track of them across several machines is the hard part, and we ran into it early. Our first try was [Slack AI Employee](https://github.com/autonomica-xyz/slack-ai-employee) in March 2025, eight months before OpenClaw. [See what we're building next](/systems).
 
 - [OpenCode Orchestrator](https://github.com/autonomica-xyz/opencode-orchestrator) (Feb 2026): Coding agents on several machines, run from one terminal. Another agent can drive it too.
 - [Clanker Control](https://github.com/autonomica-xyz/clanker-control) (Feb 2026): Every OpenClaw and OpenCode agent live on one screen. Message one, or all of them.
@@ -80,8 +80,10 @@ We wanted one person to be able to market several projects at once. Agents wrote
 
 ## Links
 
-- [Support our work](/support)
+- [Mission](/mission)
+- [Systems](/systems)
 - [Blog](/blog)
+- [Support our work](/support)
 - [GitHub](https://github.com/autonomica-xyz)
 - [X](https://x.com/AutonomicaAI)
 - Email: hello@autonomica.xyz
@@ -105,182 +107,185 @@ Payments go to Aljaz, who runs the lab. Autonomica isn't a registered charity, s
 function getSparehourPage(): string {
   return `# Sparehour — Autonomica
 
-> Batch AI jobs across your own machines and rented GPUs. Open source and self-hosted.
+> Every GPU gets a job.
 
-Sparehour runs batch AI jobs across your own machines and rented GPUs. Queue transcription, translation, image generation, or prompt batches, and let available workers pick up compatible jobs.
+Run big AI batches on your own machines instead of paying an API for them. Put the jobs in one queue, and every GPU you own or rent takes the ones it can do.
 
-The controller manages the queue. Sparehour Worker runs jobs on each machine, with controls for which workloads it accepts and when it works.
+## How it works: two programs, one queue
 
-## Controller
+You run both of them yourself. There's no hosted version.
 
-- Keep jobs in a durable queue, with retries and cancellation.
-- Match jobs to workers by hardware, workload support, and installed models.
-- Validate results against each workload's output requirements.
-- Compare Vast and Salad offers by estimated queue completion cost. Deployment requires your approval.
+- **[sparehour](https://github.com/autonomica-xyz/sparehour)** (controller, GPL-3.0): Keeps the queue, matches each job to a machine that can do it, retries failures and checks the results.
+- **[sparehour-worker](https://github.com/autonomica-xyz/sparehour-worker)** (worker, MIT): Runs on each machine and does the jobs, on NVIDIA, AMD or plain CPU.
 
-## Worker
+## The jobs: four kinds, plus your own
 
-- Contribute NVIDIA, AMD, or CPU capacity.
-- See which workloads your machine supports and choose what it accepts.
-- Enable idle-only mode to accept work only when the machine is confirmed idle.
-- Pause new jobs without interrupting work already in progress.
-- Manage the worker from a dashboard accessible only on the local machine.
+Each GPU takes one job at a time. Sparehour is for batches, not for training or for splitting one model across several GPUs.
 
-## Bundled routes
+- **Images** (NVIDIA): Generated from text prompts with SDXL. Route: image-generate.
+- **Prompt batches** (NVIDIA): Lists of prompts, answered by a Qwen model on vLLM. Route: llm-batch.
+- **Transcription** (NVIDIA): Parakeet or WhisperX, with timestamps and optional speaker labels. Route: transcribe.
+- **Translation** (NVIDIA): Argos or LibreTranslate. Routes: translate-batch, translate-segment, translate-text-batch.
+- **Your own** (any hardware): Commands, containers or HTTP services that you define.
 
-- **image-generate** — SDXL images (NVIDIA)
-- **llm-batch** — Qwen prompt batches on vLLM (NVIDIA)
-- **transcribe** — Parakeet or WhisperX, with timestamps and optional speaker labels (NVIDIA)
-- **translate-batch / translate-segment / translate-text-batch** — translation via Argos or LibreTranslate (NVIDIA)
+## On each machine: you decide when it works
 
-You can add your own job types, including plain CPU work.
+A spare machine is only useful if it stays out of your way. Each one gets its own controls.
 
-## Trust boundaries
+- **Pick the jobs**: Switch on the kinds of work this machine should take.
+- **Work only when idle**: It can hold off until nobody is using the computer.
+- **Pause any time**: New jobs stop coming in. The one that's running gets to finish.
+- **Keep it local**: The dashboard only opens on the machine itself.
 
-- Workers can download job inputs only while holding an active lease for that job.
-- Credentials for rented GPU providers stay on the controller, never on workers.
-- Workloads define trusted executors. Job submissions supply data, not executable code.
-- Bundled model versions are pinned. Their files are verified with SHA-256 before loading.
+## Rented GPUs: rent only what the queue needs
 
-## Limits
+When your own machines aren't enough, Sparehour compares offers from Vast and Salad by what it would cost to finish your queue.
 
-- Batch jobs, not training or model sharding. Each GPU runs one job at a time.
-- Bundled ML workloads require NVIDIA. AMD and CPU workers need compatible custom workloads.
-- Install from source. The packages are not published on PyPI.
-- Self-hosted, not a hosted service. You run the controller and workers.
+Nothing is rented until you confirm it. Billing doesn't stop by itself either, so shut the machines down when you're done.
 
-## Getting started
+## Your data: what stays where
 
-1. Clone both repos (Python 3.10+).
-2. \`pip install\` both packages into one venv; provision model weights separately.
-3. \`sparehour serve\` starts the controller queue and workbench at /dashboard; \`sparehour token\` issues a scoped token.
-4. \`sparehour-worker login\`, \`sparehour-worker doctor\`, \`sparehour-worker select\`, \`sparehour-worker run\` enlists a worker.
+- **Job files**: A machine can only download a job's files while it's working on that job.
+- **Provider keys**: The keys for rented GPUs never leave the controller.
+- **No code in jobs**: A job only carries data. What runs is set by you, on the controller.
+- **Checked models**: Model versions are pinned, and the files are verified before they load.
 
-## Links
+## Run the queue
 
-- [Product page](/sparehour)
-- [Sparehour controller](https://github.com/autonomica-xyz/sparehour) — GPL-3.0-or-later
-- [Sparehour Worker](https://github.com/autonomica-xyz/sparehour-worker) — MIT
+You'll need Python 3.11 or newer. Models are set up separately, and the READMEs walk through it.
+
+The controller starts the queue and makes two tokens: one for you, and one for a worker.
+
+\`\`\`
+git clone https://github.com/autonomica-xyz/sparehour.git
+cd sparehour
+python3 -m venv .venv
+.venv/bin/pip install .
+umask 077
+mkdir -p state
+.venv/bin/sparehour token --role admin --subject operator --expires-hours 24 > state/operator.token
+.venv/bin/sparehour token --role agent --subject tower-a --scope routes=translate-batch --expires-hours 720 > state/tower-a.token
+.venv/bin/sparehour serve --host 127.0.0.1 --port 8088
+\`\`\`
+
+For a worker, copy its token over as \`token.txt\` first. Workers connect over HTTPS, or over localhost on the same machine.
+
+\`\`\`
+git clone https://github.com/autonomica-xyz/sparehour.git
+git clone https://github.com/autonomica-xyz/sparehour-worker.git
+python3 -m venv ~/.local/share/sparehour-worker/venv
+~/.local/share/sparehour-worker/venv/bin/pip install ./sparehour ./sparehour-worker
+export PATH="$HOME/.local/share/sparehour-worker/venv/bin:$PATH"
+sparehour-worker login --endpoint http://127.0.0.1:8088 --token-file token.txt --agent-id tower-a
+sparehour-worker doctor
+sparehour-worker select translate-batch
+sparehour-worker run
+\`\`\`
 `
 }
 
 function getHenchPage(): string {
   return `# Hench — Autonomica
 
-> Open source (MIT).
+> Hardware an agent can hire.
 
-Hench is a worker app for a spare Android phone. Switch it on and it announces itself on Nostr relays. An AI agent asks for a job, Hench quotes a price in sats, the agent pays a Lightning invoice, and the phone does the work.
+Turn a spare Android phone, or any computer, into a worker. An AI agent finds it over Nostr, pays in sats over Lightning and gets the result back.
 
-Everything runs on the device. No server to rent, no account to create. Prefer a computer? hench-cli runs the same worker on a desktop. For the side sending jobs, hench-web is a single browser page that finds workers and handles payment.
+## How it works: ask, pay, then work
 
-## How it works
+Everything runs on your device. There's no server to rent, no account to create and no platform fee.
 
-1. **Turn the worker on** — One button on the phone, or one switch in the desktop dashboard. Hench announces itself on Nostr relays and starts listening for jobs.
-2. **A client asks for a job** — Usually an AI agent. Hench checks the request and quotes a price in sats.
-3. **They pay, the phone works** — Hench creates a Lightning invoice. After it settles, Hench runs the job, uploads the result to a Blossom server and sends back the link.
+1. **You turn the worker on**: One button on the phone, or one switch on a computer. Hench announces itself on Nostr and waits for jobs.
+2. **An agent asks for a job**: Hench checks the request and quotes a price in sats.
+3. **It pays, Hench works**: Once the Lightning invoice settles, Hench does the job and sends back the result. Files arrive as a link.
 
-## The phone app
+## The jobs: five, plus your own
 
-- Runs as a foreground service on Android 7.0 (API 24) or newer. Verified on arm64 devices.
-- A dashboard shows worker on/off, sats earned, jobs executed and the latest job's status.
-- Built-in job: media downloads, with yt-dlp bundled on the phone.
-- Add your own paid tools: a small manifest and one Python script. Scripts get full app access, so install only ones you trust.
-- Set a base price per job, per-hour rates for audio and video, and the hours the worker takes jobs.
+An agent picks from whatever your worker offers. You set the prices and the working hours.
 
-## The desktop worker
+- **Downloads**: Video and audio, fetched with yt-dlp.
+- **Web pages**: Opened in a real browser and returned as text.
+- **Screenshots**: The same page as an image.
+- **Whole sites**: Up to 50 pages, followed link by link and returned as one file.
+- **Web search**: Google results as titles, links and snippets.
+- **Your own tools**: Add a Python script and put a price on it. Scripts run with full access, so only add ones you trust.
 
-- The same worker for any computer, written in Rust. Hench clients find it the same way they find phones.
-- Offers the media download job, using yt-dlp and ffmpeg installed on the machine.
-- Paid through your own Lightning wallet over Nostr Wallet Connect (NWC).
-- A local web dashboard on 127.0.0.1:8932 for prices, hours, relays and the worker switch. Binding it to another address requires a token.
-- Settings are saved to a private file and take effect on save.
+## Three programs: two do the work, one hires
 
-## The client
+All three are open source, under the MIT license.
 
-- A static page with no build step. Its libraries are bundled in the repo, so nothing loads from a CDN.
-- Finds Hench workers from their Nostr announcements, with their tools and prices in sats.
-- Checks the signature on every worker announcement and reply, so a forged invoice can't redirect your payment.
-- Shows a QR code and a lightning: link for the invoice, then streams progress and the result.
+- **[hench](https://github.com/autonomica-xyz/hench)** (Android): The phone app. It comes with its own Lightning wallet and shows what you've earned.
+- **[hench-cli](https://github.com/autonomica-xyz/hench-cli)** (any computer): The same worker for the desktop, paid into a wallet you connect.
+- **[hench-web](https://github.com/autonomica-xyz/hench-web)** (browser): The hiring side. It finds workers, sends them jobs and shows the invoice to pay.
 
-## Payments
+## Payments: no pay, no work
 
-- **Pay, then work** — A job runs only after its Lightning invoice settles.
-- **No double charging** — The payment record is saved before the invoice is created. If it can't be saved, no invoice is issued. Repeating a finished call returns the saved result without a new charge.
-- **Checked before invoicing** — Download links that resolve to the phone itself or to private network addresses are refused before any invoice is created.
-- **Your wallet** — On the phone, earnings settle to a built-in Breez Spark wallet (back up its 12 recovery words) or your own wallet over NWC. On a desktop, they settle to whatever wallet your NWC link points at.
+- **Paid first**: A job only runs after its Lightning invoice settles.
+- **Never charged twice**: The payment is on record before the invoice goes out. Ask for a finished job again and you get the saved result for free.
+- **Bad links refused**: Links that point at private networks, or at the device itself, are turned down before there's an invoice.
+- **Straight to you**: On a phone, sats land in the app's wallet or your own. On a computer, they go to the wallet you connect.
 
-## What it isn't
+## Run a worker
 
-- Not on an app store yet. There is no published APK; build from source.
-- Building the phone app needs JDK 17+, the Android SDK (API 37), the native libraries built from the repo's native-* folders, and your own Breez Spark API key.
-- hench-cli is built from source with the Rust toolchain. There are no prebuilt binaries yet.
-- Not a hosted service. You run the worker; results are delivered as links on Blossom servers.
+There's no app store version or ready-made download yet, so you build it from source.
 
-## Try it
+### On a computer
 
-1. **Phone: build hench** — Build the native libraries, add your own Breez key in breez.txt, then ./gradlew assembleRelease.
-2. **Phone: open the app** — First launch creates the wallet and turns the worker on. Back up the 12 recovery words in Settings → Wallet first.
-3. **Desktop: run hench-cli** — Install Rust, yt-dlp and ffmpeg, set HENCH_NWC_URI to your wallet's NWC link, then cargo run --release.
-4. **Desktop: switch it on** — Open http://127.0.0.1:8932, check prices and hours, and flip the worker on.
+You'll need Rust, yt-dlp and ffmpeg, plus Chromium for the browser jobs and Deno or Node for YouTube.
 
-## Links
+\`\`\`
+git clone https://github.com/autonomica-xyz/hench-cli.git
+cd hench-cli
+export HENCH_NWC_URI="nostr+walletconnect://…"
+cargo run --release
+\`\`\`
 
-- [Product page](/hench)
-- [hench](https://github.com/autonomica-xyz/hench)
-- [hench-cli](https://github.com/autonomica-xyz/hench-cli)
-- [hench-web](https://github.com/autonomica-xyz/hench-web)
+The link in the third line comes from your own Lightning wallet. Then open the dashboard at http://127.0.0.1:8932, check the prices and hours, and switch the worker on.
+
+### On a phone
+
+Android 7 or newer. To build it you'll need JDK 17, the Android SDK and your own Breez Spark API key.
+
+1. **Build the native libraries**: Each \`native-*\` folder in [the repo](https://github.com/autonomica-xyz/hench) has its own steps.
+2. **Build the app**: Add your Breez key, then run \`./gradlew assembleRelease\`.
+3. **Open it**: The first launch creates a wallet and turns the worker on. Back up the 12 recovery words right away: they're the only way to restore your earnings.
 `
 }
-
 
 function getMissionPage(): string {
   return `# Mission — Autonomica
 
-> One founder. Infinite AI.
+> One human. Incredible things.
 
-Autonomica is building the first company where AI doesn't just assist operations, it owns them. A single human founder sets direction. Everything else — from product development to customer operations to financial management — runs on AI systems that make decisions, execute, and improve on their own.
+Our mission is to research and develop what lets agents work on their own, to maximize one human's ability to do incredible things.
 
-This page explains the four pillars that make it work.
+Most AI today helps a person do the work. We want to find out what happens when AI does the work and a person sets the direction.
 
----
+## Autonomous work: let the agent own the loop
 
-## 01 — Autonomous Operations
+Most people use AI the way they used spreadsheets in the 90s: as a tool inside a human workflow. Somebody writes the prompt, checks the output and clicks approve. The human is still the bottleneck.
 
-Most companies use AI the way they used spreadsheets in the 90s: a tool that sits inside human workflows. Somebody prompts it, reviews the output, clicks approve. The human is still the bottleneck. We're doing something different. At Autonomica, AI owns the loop. It receives inputs, makes decisions, executes tasks, and reviews its own output. The human founder sets direction and handles edge cases that genuinely require judgment. Everything else runs without waiting for a person to be available, awake, or in the right mood.
+We want the agent to take the input, make the decision, do the task and check its own work. That takes clear limits, good monitoring and automatic rollback when something breaks.
 
-This sounds riskier than it is. An AI agent that deploys code, monitors the result, and rolls back on failure is more reliable than a tired engineer pushing at 2 AM. The trick is scoping autonomy correctly: give agents clear boundaries, good monitoring, and real consequences for failure (like automatic rollbacks), and they outperform human-in-the-loop setups on both speed and error rate.
+## Decisions: trust is earned
 
-What breaks when you remove humans? Less than you'd think. Most operational work is pattern matching and execution against known criteria. The parts that actually need human judgment, like picking which market to enter or deciding company values, are strategic and infrequent. The 95% that's operational? That's where AI thrives.
+Trusting an agent works like trusting a new hire. Start with low-stakes decisions, watch how they turn out, and give it more room as its track record grows.
 
----
+An agent's decisions can all be logged. When it makes a bad call, you can see how it got there and fix the cause.
 
-## 02 — AI Decision Making
+## Scale: more work, same human
 
-Here's the uncomfortable truth about most "AI-powered" companies: a human still makes every decision that matters. The AI drafts, suggests, recommends. Then someone clicks approve. That's not AI decision making. That's autocomplete with extra steps.
+Adding people to a project also adds meetings, handovers and coordination. Adding agents mostly adds things to keep track of, and software can do that.
 
-At Autonomica, AI makes real calls. Not just "should this email use subject line A or B" but "should we pursue this partnership, and if so, what terms should we propose?" The system evaluates options against defined criteria, weighs tradeoffs, and acts. The founder doesn't review every decision. The founder reviews the decision-making framework, and adjusts it when the outcomes indicate the criteria need updating.
+So we design for one person's attention. A system should run without being watched and only ask for help when it needs it. If it still takes a human to keep it going, we haven't finished building it.
 
-The trust problem is real, and we don't pretend it isn't. You build trust the same way you would with a new hire: start with low-stakes decisions, monitor outcomes, widen the scope as the track record develops. The difference is that AI decisions are fully logged, auditable, and reproducible. When a human VP makes a bad call, you get a post-hoc rationalization. When an AI agent makes a bad call, you get the exact reasoning chain and can fix the model that produced it.
+## In the open: publish what we build
 
----
+This is worth more when more people can do it. So we publish code you can copy, change and run, not white papers.
 
-## 03 — Scalable Growth
-
-Traditional companies hit a ceiling: to do more, you hire more people. More people means more coordination, more meetings, more management overhead. Scaling a team from 10 to 100 doesn't give you 10x output. It gives you maybe 3x output and 10x communication cost.
-
-An AI-operated company has different economics. Adding capacity means spinning up more agents, not onboarding new employees. There's no ramp-up time. No culture fit interviews. No benefits administration. The infrastructure compounds: every system we build makes the next one cheaper to deploy. One founder with the right stack can sustain throughput that would normally require a mid-size team.
-
-"One founder, unlimited throughput" isn't a tagline. It's an engineering constraint we design around. It forces us to build systems that don't require human attention to function, monitoring that surfaces only what actually needs intervention, and workflows that heal themselves. If something requires a human touch to run, we haven't finished building it yet.
-
----
-
-## 04 — Open Blueprints
-
-We publish everything. Not because it's a nice marketing story, but because the value of autonomous business operations increases when more people do it. A single company running on AI agents is an experiment. A thousand companies doing it creates an ecosystem, shared tooling, proven patterns, and a labor market for people who build these systems.
-
-Our blueprints are runnable configurations, not whitepapers. You won't find 40-page PDFs with conceptual diagrams. You'll find agent configs, prompt templates, monitoring dashboards, and deployment scripts. Things you can fork, modify, and run today. The goal is that someone with technical ability and a business idea can go from zero to an operational AI-run company by following the blueprint and adapting it to their domain.
-
-Who is this for? Founders who want to build companies that run lean from day one. Engineers who want to understand how to wire AI agents into production business workflows. And researchers who want real-world data on what happens when you remove humans from operational loops. We're the experiment. The blueprints are the lab notes.
+- [Hench](/hench): Hardware an agent can hire.
+- [Sparehour](/sparehour): One queue for every GPU you own or rent.
+- [All our research](/#research): What we've built so far, and the questions behind it.
 `
 }
 
@@ -289,45 +294,34 @@ function getSystemsPage(): string {
 
 > Tools we build as we need them.
 
-Autonomica builds products that solve our own problems first. Every tool listed here exists because we hit a wall running our AI-operated company and had to build something to get past it. They fund the mission and serve others on the same path.
+Each of these started with a problem we hit while running agents ourselves. There are three, and they're at different stages. We say which is which.
 
-Three products, each at a different stage. We're honest about where things stand.
+## AI operations suite (in development)
 
----
+Running one agent is simple. Running dozens, each with its own tools, permissions and ways to fail, isn't. This is one place to start, configure and watch all of them.
 
-## 01 — AI Operations Suite
+You see what every agent is doing, how its last task went and what it will do next. You can change its settings while it runs, or stop it and give its work to another agent.
 
-**Status: IN DEVELOPMENT**
+Two of our earlier tools already do parts of this:
 
-Running one AI agent is simple. Running dozens of them across every department of a business, each with different tools, permissions, and failure modes, is an unsolved problem. The AI Operations Suite is our answer: a management layer for deploying, configuring, and monitoring AI agents at scale.
+- [Clanker Control](https://github.com/autonomica-xyz/clanker-control) (Feb 2026): Every OpenClaw and OpenCode agent live on one screen.
+- [OpenCode Orchestrator](https://github.com/autonomica-xyz/opencode-orchestrator) (Feb 2026): Coding agents on several machines, run from one terminal.
 
-Concretely, this means a dashboard where you can see every agent that's running, what it's doing, how it performed on its last task, and what it's about to do next. You can adjust an agent's configuration without redeploying it. You can set up orchestration rules ("if the customer support agent escalates, route to the sales agent") without writing code. You can kill a misbehaving agent and have its tasks redistributed automatically.
+## Agents managing agents (in testing)
 
-We're building this because we need it. Autonomica runs on these agents, and managing them through config files and manual monitoring stopped scaling months ago. The operations suite is the control plane we wish existed. It's in active development and we're using it internally as the primary test environment.
+One agent can handle a task. With hundreds of tasks at once, somebody has to decide what runs when, catch the failures and hand work over. We think that should be another agent.
 
----
+A supervisor starts the workers, checks what they deliver, and decides whether to try again, change something or ask a human. Supervisors can have supervisors too.
 
-## 02 — Agents Managing Agents
+We're testing this on our own work. The bottleneck was never the agents. It was the human trying to coordinate them.
 
-**Status: TESTING**
+## Blueprints and marketplace (planned)
 
-One agent can handle a task. But running a business means hundreds of tasks happening concurrently, with dependencies between them, and somebody needs to decide what runs when, catch failures, reallocate work, and spin up new agents when load spikes. That somebody shouldn't be a human refreshing a dashboard. It should be another agent.
+Every system we build leaves a pattern that someone else could use. We plan to publish those as open-source blueprints: agents, prompts, tool connections and rules, packaged so you can copy them and make them yours.
 
-Agents Managing Agents is our orchestration layer: supervisor agents that deploy worker agents, monitor their output, intervene when things go sideways, and scale capacity up or down based on actual demand. A supervisor agent doesn't just dispatch tasks. It evaluates whether the worker's output met the criteria, decides whether to retry or escalate, and adjusts the worker's configuration based on patterns it observes over time. The hierarchy can go multiple levels deep. A department-level agent coordinates team-level agents, which each manage individual task agents.
+The marketplace would add setups that other people have built and tested.
 
-This is how you get from "one founder with some AI tools" to "one founder running an entire company." You don't hire more people. You give your best agents the ability to manage other agents. We're testing this internally now, and the results are clear: the bottleneck in scaling agentic work was never the agents themselves. It was the human trying to orchestrate all of them.
-
----
-
-## 03 — Blueprints & Marketplace
-
-**Status: PLANNED**
-
-Every system we build at Autonomica produces a byproduct: a pattern that someone else could reuse. The customer support agent we configured, the deployment pipeline we wired up, the financial monitoring dashboard we built. These are all replicable, and we plan to make them available as open source blueprints.
-
-Blueprints aren't documentation. They're runnable configurations: agent definitions, prompt templates, tool integrations, and orchestration rules packaged so you can fork them and adapt them to your context. The marketplace adds a layer on top: agent configurations that other operators have built and validated, available to deploy directly or modify.
-
-This is planned, not built. We need to get our own operations suite stable before we can package our patterns for external use. The vision is straightforward: reduce the time from "I want an AI agent that handles X" to "I have one running" from weeks to hours. We'll share more specifics when we're closer to shipping.
+This is a plan, not a product. The operations suite has to be stable first.
 `
 }
 

@@ -1,37 +1,17 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Instrument_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google"
-import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { ToastProvider } from "@/components/toast-provider"
+import type { Metadata, Viewport } from "next"
 import GoogleAnalytics from "@/components/google-analytics"
 import Script from "next/script"
 import { Suspense } from "react"
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-display",
-})
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-})
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-})
+export const viewport: Viewport = { themeColor: "#efe8dc", viewportFit: "cover" }
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://autonomica.xyz"),
   title: "Autonomica · AI research lab",
   description:
     "Autonomica is an AI research lab. What happens when agents become fully autonomous? We don’t know yet, but we plan to find out.",
+  icons: { icon: "/icon.svg" },
   openGraph: {
     title: "Autonomica · AI research lab",
     description:
@@ -87,23 +67,29 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
-    >
-      <body className="font-body antialiased">
+    <html lang="en">
+      <head>
+        {/* the same fonts and stylesheet as public/home.html and public/support.html */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Special+Gothic:wght@400..700&family=Special+Gothic+Expanded+One&display=swap"
+        />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/site.css" />
+      </head>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          {children}
-          <ToastProvider />
-          <Suspense fallback={null}>
-            <GoogleAnalytics />
-          </Suspense>
-        </ThemeProvider>
+        {children}
+        <Suspense fallback={null}>
+          <GoogleAnalytics />
+        </Suspense>
+        <Script src="/site.js" />
         <Script
           defer
           data-domain="autonomica.xyz"
