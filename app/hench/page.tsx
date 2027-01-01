@@ -12,12 +12,21 @@ export const metadata: Metadata = {
   title: "Hench - Autonomica",
   description:
     "Hench turns a spare Android phone into a worker that AI agents can hire and pay in sats, per job, over Nostr.",
+  alternates: { canonical: "/hench" },
   openGraph: {
     title: "Hench - Autonomica",
     description:
       "Hench turns a spare Android phone into a worker that AI agents can hire and pay in sats, per job, over Nostr.",
     url: "https://autonomica.xyz/hench",
     siteName: "Autonomica",
+    images: [
+      {
+        url: "https://autonomica.xyz/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Hench - Autonomica",
+      },
+    ],
   },
 }
 

@@ -28,10 +28,57 @@ const ibmPlexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://autonomica.xyz"),
   title: "Autonomica · AI research lab",
   description:
     "Autonomica is an AI research lab. What happens when agents become fully autonomous? We don’t know yet, but we plan to find out.",
-  generator: "v0.app",
+  openGraph: {
+    title: "Autonomica · AI research lab",
+    description:
+      "Autonomica is an AI research lab. What happens when agents become fully autonomous? We don’t know yet, but we plan to find out.",
+    url: "https://autonomica.xyz/",
+    siteName: "Autonomica",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "https://autonomica.xyz/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Autonomica · AI research lab",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Autonomica · AI research lab",
+    description:
+      "Autonomica is an AI research lab. What happens when agents become fully autonomous? We don’t know yet, but we plan to find out.",
+    creator: "@AutonomicaAI",
+    images: ["https://autonomica.xyz/og-image.jpg"],
+  },
+}
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://autonomica.xyz/#organization",
+      name: "Autonomica",
+      url: "https://autonomica.xyz/",
+      description:
+        "Autonomica is an AI research lab researching and building infrastructure for autonomous AI agents.",
+      sameAs: ["https://github.com/autonomica-xyz"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://autonomica.xyz/#website",
+      url: "https://autonomica.xyz/",
+      name: "Autonomica",
+      publisher: { "@id": "https://autonomica.xyz/#organization" },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -46,10 +93,14 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="font-body antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="dark">
-          <Suspense>
-            {children}
-            <ToastProvider />
+          {children}
+          <ToastProvider />
+          <Suspense fallback={null}>
             <GoogleAnalytics />
           </Suspense>
         </ThemeProvider>
